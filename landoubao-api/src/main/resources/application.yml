@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://115.190.29.245:3306/landoubao?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: landoubao123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+  data:
+    redis:
+      host: 115.190.29.245
+      database: 1
+      port: 6379
+      password: landoubao123
+      expiredTime: 86400sms
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+server:
+  port: 8080

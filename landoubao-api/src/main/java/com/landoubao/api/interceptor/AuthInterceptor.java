@@ -1,0 +1,31 @@
+package com.landoubao.api.interceptor;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+@Component
+public class AuthInterceptor implements HandlerInterceptor {
+
+    // 此方法会在 controller 方法执行前被调用
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        String token = request.getHeader("Authorization");
+        String uri = request.getRequestURI();
+
+        // 放行登录请求
+        if (uri.contains("/api/auth/login")) {
+            return true;
+        }
+        // 示例：简单判断 token 是否存在（你可以替换为 JWT 验证）
+        if (token == null || token.isEmpty()) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write("Unauthorized: Missing token");
+            return false;
+        }
+
+        // TODO: 校验 token 是否有效，比如解析 JWT 或查数据库等
+        return true;
+    }
+}
