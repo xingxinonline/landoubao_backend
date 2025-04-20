@@ -33,6 +33,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <scope>provided</scope>
         </dependency>
 
         <!-- commons-lang3：StringUtils、DateUtils 等工具类 -->
@@ -53,12 +54,16 @@
             <artifactId>spring-context</artifactId>
         </dependency>
     </dependencies>
-
     <build>
+        <!-- 禁用 release 参数残留（重要！） -->
         <plugins>
             <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <!-- 覆盖父配置中的无效参数 -->
+                <configuration>
+                    <release>NONE</release> <!-- 显式禁用 release 参数 -->
+                </configuration>
             </plugin>
         </plugins>
     </build>

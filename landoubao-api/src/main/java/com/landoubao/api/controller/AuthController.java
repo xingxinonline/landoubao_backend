@@ -2,6 +2,7 @@ package com.landoubao.api.controller;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.landoubao.api.dto.request.WecahtLoginReq;
+import com.landoubao.api.dto.result.AuthTokenResp;
 import com.landoubao.api.dto.result.Result;
 import com.landoubao.api.interceptor.JwtService;
 import com.landoubao.dao.service.UserInfoService;
@@ -18,15 +19,13 @@ public class AuthController {
 
     @Resource
     private WechatAuthService wechatAuthService;
-    @Resource
-    private UserInfoService userInfoService;
-    @Resource
-    private JwtService jwtService;
 
     @PostMapping("/login")
-    public Result<String> login(@RequestBody WecahtLoginReq req) throws Exception {
+    public Result<AuthTokenResp> login(@RequestBody WecahtLoginReq req) throws Exception {
         JSONObject userInfoJson = JSONObject.parseObject(JSONObject.toJSONString(req.getUserInfo()));
         String token = wechatAuthService.login(req.getCode(), userInfoJson);
-        return Result.success(token);
+        AuthTokenResp authTokenResp = new AuthTokenResp();
+        authTokenResp.setToken(token);
+        return Result.success(authTokenResp);
     }
 }

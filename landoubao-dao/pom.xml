@@ -51,10 +51,21 @@
     </dependencies>
 
     <build>
+        <!-- 增强编译参数 -->
         <plugins>
             <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs combine.children="append">
+                        <arg>-Xlint:-options</arg> <!-- 屏蔽参数警告 -->
+                    </compilerArgs>
+                    <!-- 禁用严格的模块化检查 -->
+                    <forceJavacCompilerUse>true</forceJavacCompilerUse>
+                    <fork>true</fork>
+                    <meminitial>1024m</meminitial>
+                    <maxmem>2048m</maxmem>
+                </configuration>
             </plugin>
         </plugins>
     </build>

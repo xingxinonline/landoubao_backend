@@ -72,12 +72,17 @@
 	</dependencies>
 
 	<build>
+		<!-- 确保接口层参数统一 -->
 		<plugins>
 			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<!-- 彻底清除旧配置 -->
+				<configuration>
+					<optimize>true</optimize>
+					<showWarnings>false</showWarnings> <!-- API模块可关闭警告 -->
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
-
 </project>
