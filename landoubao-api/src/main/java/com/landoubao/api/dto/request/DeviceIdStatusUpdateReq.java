@@ -1,0 +1,14 @@
+package com.landoubao.api.dto.request;
+
+import io.swagger.annotations.ApiModelProperty;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
+
+@Data
+public class DeviceIdStatusUpdateReq {
+    @NotEmpty(message = "设备ID不能为空")
+    private String deviceId;
+
+    @ApiModelProperty(value = "设备在线状态：0-离线，1-在线", allowableValues = "0,1", example = "1")
+    private Integer onlineStatus;
+}

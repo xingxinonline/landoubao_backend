@@ -1,5 +1,13 @@
 package constant;
 
 public interface RedisConstant {
+    /**
+     * 微信登录access_token
+     */
     String ACCESS_TOKEN_KEY = "access_token:";
+
+    /**
+     * 设备验证码key
+     */
+    String DEVICE_CODE_KEY = "device_code:";
 }

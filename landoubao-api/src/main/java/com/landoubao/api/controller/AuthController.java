@@ -4,9 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.landoubao.api.dto.request.WecahtLoginReq;
 import com.landoubao.api.dto.result.AuthTokenResp;
 import com.landoubao.api.dto.result.Result;
-import com.landoubao.api.interceptor.JwtService;
-import com.landoubao.dao.service.UserInfoService;
-import com.landoubao.service.impl.WechatAuthService;
+import com.landoubao.service.WechatAuthService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,7 +19,7 @@ public class AuthController {
     private WechatAuthService wechatAuthService;
 
     @PostMapping("/login")
-    public Result<AuthTokenResp> login(@RequestBody WecahtLoginReq req) throws Exception {
+    public Result<AuthTokenResp> login(@RequestBody WecahtLoginReq req) {
         JSONObject userInfoJson = JSONObject.parseObject(JSONObject.toJSONString(req.getUserInfo()));
         String token = wechatAuthService.login(req.getCode(), userInfoJson);
         AuthTokenResp authTokenResp = new AuthTokenResp();

@@ -4,18 +4,18 @@ import com.alibaba.fastjson2.JSONObject;
 import com.landoubao.common.config.WechatMiniProgramProperties;
 import com.landoubao.dao.dataobject.UserInfoDO;
 import com.landoubao.dao.service.UserInfoService;
+import com.landoubao.service.WechatAuthService;
 import jakarta.annotation.Resource;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
-public class WechatAuthService {
+public class WechatAuthServiceImpl implements WechatAuthService {
 
     @Resource
     private WechatMiniProgramProperties properties;
@@ -26,8 +26,14 @@ public class WechatAuthService {
 
     private final OkHttpClient httpClient = new OkHttpClient();
 
-    public String login(String code, JSONObject userInfoJson) throws IOException {
-        JSONObject session = getSessionInfo(code);
+    @Override
+    public String login(String code, JSONObject userInfoJson){
+        JSONObject session = null;
+        try {
+            session = getSessionInfo(code);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         String openid = session.getString("openid");
 
         if (openid == null) {
@@ -50,14 +56,21 @@ public class WechatAuthService {
         return token;
     }
 
-    public JSONObject getSessionInfo(String code) throws IOException {
+    @Override
+    public JSONObject getSessionInfo(String code){
         String url = String.format(
                 "https://api.weixin.qq.com/sns/jscode2session?appid=%s&secret=%s&js_code=%s&grant_type=%s",
                 properties.getAppid(), properties.getSecret(), code, properties.getGrantType()
         );
 
         Request request = new Request.Builder().url(url).get().build();
-        Response response = httpClient.newCall(request).execute();
-        return JSONObject.parseObject(response.body().string());
+        Response response;
+        try {
+            response = httpClient.newCall(request).execute();
+            return JSONObject.parseObject(response.body().string());
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
