@@ -1,6 +1,6 @@
 package com.landoubao.api.controller;
 
-import com.landoubao.api.UserChatSummaryBiz;
+import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.Result;
 import jakarta.annotation.Resource;

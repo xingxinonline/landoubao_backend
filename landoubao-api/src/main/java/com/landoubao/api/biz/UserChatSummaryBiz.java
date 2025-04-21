@@ -1,4 +1,4 @@
-package com.landoubao.api;
+package com.landoubao.api.biz;
 
 import com.landoubao.api.dto.request.DeviceIdReq;
 
