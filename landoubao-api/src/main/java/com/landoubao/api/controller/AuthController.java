@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/auth")
 public class AuthController {
 
     @Resource
     private WechatAuthService wechatAuthService;
 
-    @PostMapping("/login")
+    @PostMapping("/wechatLogin")
     public Result<AuthTokenResp> login(@RequestBody WecahtLoginReq req) {
         JSONObject userInfoJson = JSONObject.parseObject(JSONObject.toJSONString(req.getUserInfo()));
         String token = wechatAuthService.login(req.getCode(), userInfoJson);
