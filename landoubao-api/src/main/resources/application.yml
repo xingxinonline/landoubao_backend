@@ -22,6 +22,6 @@ mybatis-plus:
       logic-not-delete-value: 0
 
 server:
-  port: 8080
+  port: 8002
   servlet:
     context-path: /api
