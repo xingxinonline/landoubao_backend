@@ -16,6 +16,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // 拦截所有 /api/** 请求（你可以按需调整）
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns("/api/**")
-                .excludePathPatterns("/api/login"); // 登录接口不拦截
+                .excludePathPatterns("/api/auth/wechatLogin"); // 登录接口不拦截
     }
 }
