@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 @ConfigurationProperties(prefix = "wechat")
 public class WechatMiniProgramProperties {
-    private String appid = "wx14d2a818b2fbdb52";
-    private String secret = "77c04032c70aab265c642e870d855131";
+    private String appid = "wxc75c6a5b6e553dc4";
+    private String secret = "3274f87802b1c3d22025668cfbaaf123";
     private String grantType = "authorization_code";
 }
