@@ -1,10 +1,9 @@
 package com.landoubao.api.dto.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import lombok.experimental.Accessors;
-
-import java.util.Date;
 
 @Schema(description = "对话日报汇总保存传输对象")
 @Data
@@ -12,6 +11,7 @@ import java.util.Date;
 public class UserChatDailySummarySaveReq {
 
     @Schema(description =  "设备唯一ID", required = true, example = "DEV-001")
+    @NotEmpty(message = "设备唯一ID不能为空")
     private String deviceId;
 
     @Schema(description =  "汇总日期(格式:YYYYMMDD)", required = true, example = "20250416")

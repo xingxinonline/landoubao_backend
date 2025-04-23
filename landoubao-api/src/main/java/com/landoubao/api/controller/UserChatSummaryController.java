@@ -19,7 +19,7 @@ public class UserChatSummaryController {
     private UserChatSummaryBiz userChatSummaryBiz;
 
     @PostMapping("/save")
-    public Result<Void> login(@RequestBody UserChatDailySummarySaveReq req){
+    public Result<Boolean> login(@RequestBody UserChatDailySummarySaveReq req){
         return Result.success();
     }
 }

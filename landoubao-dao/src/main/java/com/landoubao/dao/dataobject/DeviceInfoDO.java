@@ -53,6 +53,11 @@ public class DeviceInfoDO {
      * 设备在线状态：0-离线，1-在线
      */
     private Integer onlineStatus;
+
+    /**
+     * 设备在线状态：0-未绑定，1-已绑定
+     */
+    private Integer bindStatus;
     
     /**
      * 创建时间

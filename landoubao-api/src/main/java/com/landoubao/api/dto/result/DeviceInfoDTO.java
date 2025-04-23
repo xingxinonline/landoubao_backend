@@ -60,6 +60,12 @@ public class DeviceInfoDTO {
      */
     @Schema(description =  "设备在线状态：0-离线，1-在线", allowableValues = "0,1", example = "1")
     private Integer onlineStatus;
+
+    /**
+     * 设备在线状态：0-未绑定，1-已绑定
+     */
+    @Schema(description =  "设备在线状态：0-未绑定，1-已绑定", allowableValues = "0,1", example = "1")
+    private Integer bindStatus;
     
     /**
      * 创建时间

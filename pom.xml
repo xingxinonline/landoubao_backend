@@ -23,6 +23,8 @@
 		<springdoc-openapi-starter-webmvc-ui.version>2.2.0</springdoc-openapi-starter-webmvc-ui.version>
 		<okhttp.version>4.12.0</okhttp.version>
 		<fastjson.version>2.0.44</fastjson.version>
+		<hutool.version>5.8.20</hutool.version>
+
 	</properties>
 
 	<dependencyManagement>
@@ -97,6 +99,13 @@
 				<artifactId>jjwt-jackson</artifactId>
 				<version>${jjwt.version}</version>
 				<scope>runtime</scope>
+			</dependency>
+
+			<!-- Hutool 依赖 -->
+			<dependency>
+				<groupId>cn.hutool</groupId>
+				<artifactId>hutool-all</artifactId>
+				<version>${hutool.version}</version> <!-- 请根据需要选择合适的版本 -->
 			</dependency>
 		</dependencies>
 

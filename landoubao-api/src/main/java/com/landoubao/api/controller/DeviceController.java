@@ -40,7 +40,7 @@ public class DeviceController {
 
     @PostMapping("/unbind")
     @Operation(summary = "解绑设备")
-    public Result<DeviceCodeResp> unbind(@RequestBody DeviceIdReq req) {
+    public Result<Boolean> unbind(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.unbind(req));
     }
 
@@ -52,7 +52,7 @@ public class DeviceController {
 
     @PostMapping("/statusUpdate")
     @Operation(summary = "设备状态更新")
-    public Result<DeviceInfoDTO> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
+    public Result<Boolean> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
         return Result.success(deviceBiz.statusUpdate(req));
     }
 

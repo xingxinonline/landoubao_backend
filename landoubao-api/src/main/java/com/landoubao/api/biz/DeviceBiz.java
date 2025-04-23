@@ -20,14 +20,14 @@ public interface DeviceBiz {
      * 绑定设备
      * @param req
      */
-    void bind(DeviceBindReq req);
+    Boolean bind(DeviceBindReq req);
 
     /**
      * 解绑设备
      * @param req
      * @return
      */
-    DeviceCodeResp unbind(DeviceIdReq req);
+    Boolean unbind(DeviceIdReq req);
 
     /**
      * 已绑定设备列表
@@ -47,5 +47,5 @@ public interface DeviceBiz {
      * @param req
      * @return
      */
-    DeviceInfoDTO statusUpdate(DeviceIdStatusUpdateReq req);
+    Boolean statusUpdate(DeviceIdStatusUpdateReq req);
 }
