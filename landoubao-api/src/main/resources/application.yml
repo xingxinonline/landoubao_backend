@@ -36,5 +36,10 @@ springdoc:
   #paths-to-match: /api/** # 只扫描特定路径
 knife4j:
   enable: true
-
+logging:
+  level:
+    org.springframework.web: DEBUG
+    com.github.xiaoymin.knife4j: DEBUG
+    org.springdoc: DEBUG
+    org.springframework.web.servlet.resource: TRACE
 
