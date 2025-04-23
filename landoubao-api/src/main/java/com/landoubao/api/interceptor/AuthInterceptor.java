@@ -1,5 +1,9 @@
 package com.landoubao.api.interceptor;
 
+import com.landoubao.common.util.JwtUtil;
+import com.landoubao.common.util.UserContextHolder;
+import com.landoubao.service.impl.RedisService;
+import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
@@ -7,6 +11,11 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
+
+    @Resource
+    private RedisService redisService;
+
+
 
     // 此方法会在 controller 方法执行前被调用
     @Override
@@ -24,8 +33,15 @@ public class AuthInterceptor implements HandlerInterceptor {
             response.getWriter().write("Unauthorized: Missing token");
             return false;
         }
+        if (redisService.userTokenExists(token)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write("Unauthorized: Token 已过期");
+            return false;
+        }
 
         // TODO: 校验 token 是否有效，比如解析 JWT 或查数据库等
+        Long userId = JwtUtil.parseToken(token);
+        UserContextHolder.setUserId(userId);
         return true;
     }
 }

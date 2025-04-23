@@ -2,6 +2,7 @@ package com.landoubao.service.impl;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.landoubao.common.config.WechatMiniProgramProperties;
+import com.landoubao.common.util.JwtUtil;
 import com.landoubao.dao.dataobject.UserInfoDO;
 import com.landoubao.dao.service.UserInfoService;
 import com.landoubao.service.WechatAuthService;
@@ -12,7 +13,6 @@ import okhttp3.Response;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Service
 public class WechatAuthServiceImpl implements WechatAuthService {
@@ -23,7 +23,7 @@ public class WechatAuthServiceImpl implements WechatAuthService {
     private RedisService redisService;
     @Resource
     private UserInfoService userInfoService;
-
+    @Resource
     private final OkHttpClient httpClient = new OkHttpClient();
 
     @Override
@@ -50,9 +50,9 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             user.setCreateTime(LocalDateTime.now());
             userInfoService.save(user);
         }
-
         // 生成 token 并缓存
-        String token = UUID.randomUUID().toString();
+        String token = JwtUtil.generateToken(user.getId());
+        redisService.saveUserToken(token);
         return token;
     }
 
