@@ -3,6 +3,7 @@ package com.landoubao.api.controller;
 import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.Result;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +20,8 @@ public class UserChatSummaryController {
     private UserChatSummaryBiz userChatSummaryBiz;
 
     @PostMapping("/save")
-    public Result<Boolean> login(@RequestBody UserChatDailySummarySaveReq req){
+    @Operation(summary = "保存每日对话总结")
+    public Result<Boolean> save(@RequestBody UserChatDailySummarySaveReq req){
         return Result.success();
     }
 }
