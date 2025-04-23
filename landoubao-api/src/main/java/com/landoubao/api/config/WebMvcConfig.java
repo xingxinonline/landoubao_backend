@@ -7,15 +7,55 @@ import org.springframework.web.servlet.config.annotation.*;
 
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
+    /**
+     * 允许匿名访问的静态资源路径列表
+     */
+    public static final String[] STATIC_WITHE_PATH_LIST = new String[]{
+            "/",
+            "/js/**",
+            "/css/**",
+            "/img/**",
+            "/fonts/**",
+            "/index.html",
+            "/favicon.ico",
+            "/doc.html",
+            "/swagger-ui.html",
+            "/webjars/**",
+            "/swagger-resources/**",
+            "/v3/**"
+    };
+
+    /**
+     * 允许匿名访问的静态资源存放位置列表
+     */
+    public static final String[] STATIC_WITHE_LOCATION_LIST = new String[]{
+            "classpath:/static/",
+            "classpath:/public/",
+            "classpath:/META-INF/resources/"
+    };
 
     @Autowired
     private AuthInterceptor authInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // 拦截所有 /api/** 请求（你可以按需调整）
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns("/api/**")
-                .excludePathPatterns("/api/auth/wechatLogin"); // 登录接口不拦截
+                .excludePathPatterns(
+                        "/api/auth/wechatLogin", // 登录接口
+                        "/doc.html",             // Knife4j 文档页面
+                        "/swagger-ui/**",       // Swagger UI 页面
+                        "/v3/api-docs/**",      // Springdoc OpenAPI 数据接口
+                        "/webjars/**"           // Swagger UI 静态资源
+                );
+    }
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+
+        // 静态资源映射
+        registry.addResourceHandler(STATIC_WITHE_PATH_LIST)
+                .addResourceLocations(STATIC_WITHE_LOCATION_LIST)
+                .setCachePeriod(0);
     }
 }

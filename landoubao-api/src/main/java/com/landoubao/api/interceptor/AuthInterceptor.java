@@ -15,7 +15,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         String uri = request.getRequestURI();
 
         // 放行登录请求
-        if (uri.contains("/api/auth/wechatLogin")) {
+        if (uri.contains("/api/auth/wechatLogin") || uri.contains("doc.html")) {
             return true;
         }
         // 示例：简单判断 token 是否存在（你可以替换为 JWT 验证）

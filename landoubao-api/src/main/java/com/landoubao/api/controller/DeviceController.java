@@ -7,7 +7,8 @@ import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.api.dto.result.Result;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,44 +19,45 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/device")
+@Tag(name ="小程序-设备相关")
 public class DeviceController {
 
     @Resource
     private DeviceBiz deviceBiz;
 
     @PostMapping("/getCode")
-    @ApiOperation(value = "获取验证码")
+    @Operation(summary = "获取验证码")
     public Result<DeviceCodeResp> getCode(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.getCode(req));
     }
 
     @PostMapping("/bind")
-    @ApiOperation(value = "绑定设备")
+    @Operation(summary = "绑定设备")
     public Result<Void> bind(@RequestBody DeviceBindReq req) {
         deviceBiz.bind(req);
         return Result.success();
     }
 
     @PostMapping("/unbind")
-    @ApiOperation(value = "解绑设备")
+    @Operation(summary = "解绑设备")
     public Result<DeviceCodeResp> unbind(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.unbind(req));
     }
 
     @PostMapping("/detail")
-    @ApiOperation(value = "设备详情")
+    @Operation(summary = "设备详情")
     public Result<DeviceInfoDTO> detail(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.detail(req));
     }
 
     @PostMapping("/statusUpdate")
-    @ApiOperation(value = "设备状态更新")
+    @Operation(summary = "设备状态更新")
     public Result<DeviceInfoDTO> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
         return Result.success(deviceBiz.statusUpdate(req));
     }
 
     @PostMapping("/bindList")
-    @ApiOperation(value = "已绑定设备列表")
+    @Operation(summary = "已绑定设备列表")
     public Result<List<DeviceInfoDTO>> bindList() {
         return Result.success(deviceBiz.bindList());
     }

@@ -1,3 +1,7 @@
+server:
+  port: 8002
+  servlet:
+    context-path: /api
 spring:
   datasource:
     url: jdbc:mysql://115.190.29.245:3306/landoubao?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
@@ -20,8 +24,17 @@ mybatis-plus:
       logic-delete-field: isDeleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+springdoc:
+  override-with-generic-response: false
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  #packages-to-scan: com.landoubao.api.controller # 替换为你的 Controller 包路径
+  #paths-to-match: /api/** # 只扫描特定路径
+knife4j:
+  enable: true
 
-server:
-  port: 8002
-  servlet:
-    context-path: /api
+

@@ -1,23 +1,22 @@
 package com.landoubao.api.dto.result;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
-@ApiModel
+@Schema(description = "用户信息")
 public class UserInfoDTO {
-    @ApiModelProperty("用户id")
+    @Schema(description = "用户id")
     private Long id;
 
-    @ApiModelProperty("昵称")
+    @Schema(description = "昵称")
     private String nickname;
 
-    @ApiModelProperty("头像")
+    @Schema(description = "头像")
     private String avatarUrl;
 
-    @ApiModelProperty("手机号")
+    @Schema(description = "手机号")
     private String phone;
 
-    @ApiModelProperty("token")
+    @Schema(description = "token")
     private String token;
 }

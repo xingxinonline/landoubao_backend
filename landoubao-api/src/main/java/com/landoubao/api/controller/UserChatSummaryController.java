@@ -3,6 +3,7 @@ package com.landoubao.api.controller;
 import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.Result;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/chat/summary")
+@Tag(name ="小程序-对话相关")
 public class UserChatSummaryController {
 
     @Resource
