@@ -11,6 +11,7 @@ import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.common.enuns.ResponseCodeEnum;
 import com.landoubao.common.exception.BaseCoreException;
+import com.landoubao.common.util.UserContextHolder;
 import com.landoubao.dao.dataobject.DeviceInfoDO;
 import com.landoubao.dao.service.DeviceInfoService;
 import constant.RedisConstant;
@@ -39,16 +40,23 @@ public class DeviceBizImpl implements DeviceBiz {
         // 格式化为六位字符串
         String code = String.format("%06d", randomCode);
         deviceCodeResp.setCode(code);
-        // 保存redis key 过期时间30分钟
-        stringRedisTemplate.opsForValue().set(RedisConstant.DEVICE_CODE_KEY + req.getDeviceId(), code, 30, TimeUnit.MINUTES);
+        // 保存redis key 过期时间7天
+        stringRedisTemplate.opsForValue().set(RedisConstant.DEVICE_CODE_KEY + code, req.getDeviceId() , 7, TimeUnit.DAYS);
         return deviceCodeResp;
     }
 
     @Override
     public Boolean bind(DeviceBindReq req) {
+        String redisKey = RedisConstant.DEVICE_CODE_KEY + req.getCode();
+        // 验证码是否存在
+        if (!stringRedisTemplate.hasKey(redisKey)) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_CODE_IS_ERROR);
+        }
+        String deviceId = stringRedisTemplate.opsForValue().get(redisKey);
+
         // 设备是否存在
         LambdaQueryWrapper<DeviceInfoDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
+        lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, deviceId);
         lambdaQueryWrapper.last("limit 1");
         DeviceInfoDO deviceInfoDO = deviceInfoService.getOne(lambdaQueryWrapper);
         if (deviceInfoDO == null) {
@@ -58,23 +66,15 @@ public class DeviceBizImpl implements DeviceBiz {
         if (deviceInfoDO.getBindStatus() == 1) {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_BIND);
         }
-
-        // 验证码是否存在
-        if (!stringRedisTemplate.hasKey(RedisConstant.DEVICE_CODE_KEY + req.getDeviceId())) {
-            throw new BaseCoreException(ResponseCodeEnum.DEVICE_CODE_IS_NOT_EXIST);
-        }
-            // 验证码是否正确
-        if (stringRedisTemplate.opsForValue().get(RedisConstant.DEVICE_CODE_KEY + req.getDeviceId()).equals(req.getCode())) {
-            // 绑定设备
-           // TODO: 绑定设备
-        }else {
-            throw new BaseCoreException(ResponseCodeEnum.DEVICE_CODE_IS_ERROR);
-        }
+        Long userId = UserContextHolder.getUserId();
+        stringRedisTemplate.delete(redisKey);
+        // TODO 绑定设备
         return Boolean.TRUE;
     }
 
     @Override
     public Boolean unbind(DeviceIdReq req) {
+
         return null;
     }
 
