@@ -1,27 +1,34 @@
 package com.landoubao.api.biz.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.landoubao.api.biz.DeviceBiz;
 import com.landoubao.api.dto.request.DeviceBindReq;
 import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
+import com.landoubao.api.dto.request.DeviceSaveReq;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.common.enuns.ResponseCodeEnum;
 import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.UserContextHolder;
 import com.landoubao.dao.dataobject.DeviceInfoDO;
+import com.landoubao.dao.dataobject.UserDeviceBindDO;
 import com.landoubao.dao.service.DeviceInfoService;
+import com.landoubao.dao.service.UserDeviceBindService;
 import constant.RedisConstant;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -31,6 +38,9 @@ public class DeviceBizImpl implements DeviceBiz {
 
     @Resource
     private DeviceInfoService deviceInfoService;
+
+    @Resource
+    private UserDeviceBindService userDeviceBindService;
 
     @Override
     public DeviceCodeResp getCode(DeviceIdReq req) {
@@ -68,19 +78,50 @@ public class DeviceBizImpl implements DeviceBiz {
         }
         Long userId = UserContextHolder.getUserId();
         stringRedisTemplate.delete(redisKey);
-        // TODO 绑定设备
+        // 绑定设备
+        UserDeviceBindDO userDeviceBindDO = new UserDeviceBindDO();
+        userDeviceBindDO.setUserId(userId);
+        userDeviceBindDO.setDeviceId(deviceId);
+        userDeviceBindDO.setBindStatus(1);
+        userDeviceBindDO.setBindTime(new Date());
+        userDeviceBindDO.setBindCode(req.getCode());
+        userDeviceBindService.save(userDeviceBindDO);
         return Boolean.TRUE;
     }
 
     @Override
     public Boolean unbind(DeviceIdReq req) {
-
-        return null;
+        LambdaQueryWrapper<UserDeviceBindDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getUserId, UserContextHolder.getUserId());
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getDeviceId, req.getDeviceId());
+        List<UserDeviceBindDO> list = userDeviceBindService.list(lambdaQueryWrapper);
+        if (CollectionUtil.isEmpty(list)) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        LambdaUpdateWrapper<UserDeviceBindDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+        lambdaUpdateWrapper.in(UserDeviceBindDO::getId, list.stream().map(UserDeviceBindDO::getId).toList());
+        lambdaUpdateWrapper.set(UserDeviceBindDO::getBindStatus, 0);
+        userDeviceBindService.update(lambdaUpdateWrapper);
+        return Boolean.TRUE;
     }
 
     @Override
     public List<DeviceInfoDTO> bindList() {
-        return List.of();
+        List<DeviceInfoDTO> deviceInfoDTOS = new ArrayList<>();
+        List<UserDeviceBindDO> userDeviceBindDOS = userDeviceBindService.listByUserId(UserContextHolder.getUserId());
+        if (CollectionUtil.isEmpty(userDeviceBindDOS)) {
+            return deviceInfoDTOS;
+        }
+        List<String> deviceIds = userDeviceBindDOS.stream().map(UserDeviceBindDO::getDeviceId).collect(Collectors.toList());
+        List<DeviceInfoDO> deviceInfoDOS = deviceInfoService.listByIds(deviceIds);
+        if (CollectionUtil.isEmpty(deviceInfoDOS)) {
+            return deviceInfoDTOS;
+        }
+        deviceInfoDOS.forEach(deviceInfoDO -> {
+            DeviceInfoDTO deviceInfoDTO = BeanUtil.copyProperties(deviceInfoDO, DeviceInfoDTO.class);
+            deviceInfoDTOS.add(deviceInfoDTO);
+        });
+        return deviceInfoDTOS;
     }
 
     @Override
@@ -100,5 +141,11 @@ public class DeviceBizImpl implements DeviceBiz {
         lambdaUpdateWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
         lambdaUpdateWrapper.set(DeviceInfoDO::getOnlineStatus, req.getOnlineStatus());
         return deviceInfoService.update(lambdaUpdateWrapper);
+    }
+
+    @Override
+    public Boolean save(DeviceSaveReq req) {
+        DeviceInfoDO deviceInfoDO = BeanUtil.copyProperties(req, DeviceInfoDO.class);
+        return deviceInfoService.save(deviceInfoDO);
     }
 }

@@ -3,6 +3,7 @@ package com.landoubao.api.biz;
 import com.landoubao.api.dto.request.DeviceBindReq;
 import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
+import com.landoubao.api.dto.request.DeviceSaveReq;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 
@@ -48,4 +49,11 @@ public interface DeviceBiz {
      * @return
      */
     Boolean statusUpdate(DeviceIdStatusUpdateReq req);
+
+    /**
+     * 保存设备信息
+     * @param req
+     * @return
+     */
+    Boolean save(DeviceSaveReq req);
 }

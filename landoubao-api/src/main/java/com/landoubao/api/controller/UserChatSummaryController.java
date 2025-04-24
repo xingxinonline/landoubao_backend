@@ -20,7 +20,7 @@ public class UserChatSummaryController {
     private UserChatSummaryBiz userChatSummaryBiz;
 
     @PostMapping("/save")
-    @Operation(summary = "保存每日对话总结")
+    @Operation(summary = "大模型后台-保存每日对话总结")
     public Result<Boolean> save(@RequestBody UserChatDailySummarySaveReq req){
         return Result.success();
     }

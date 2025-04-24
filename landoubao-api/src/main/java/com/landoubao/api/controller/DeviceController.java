@@ -4,6 +4,7 @@ import com.landoubao.api.biz.DeviceBiz;
 import com.landoubao.api.dto.request.DeviceBindReq;
 import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
+import com.landoubao.api.dto.request.DeviceSaveReq;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.api.dto.result.Result;
@@ -26,9 +27,27 @@ public class DeviceController {
     private DeviceBiz deviceBiz;
 
     @PostMapping("/getCode")
-    @Operation(summary = "获取验证码")
+    @Operation(summary = "大模型后台-获取验证码")
     public Result<DeviceCodeResp> getCode(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.getCode(req));
+    }
+
+    @PostMapping("/statusUpdate")
+    @Operation(summary = "大模型后台-设备状态更新")
+    public Result<Boolean> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
+        return Result.success(deviceBiz.statusUpdate(req));
+    }
+
+    @PostMapping("/save")
+    @Operation(summary = "大模型后台-保存设备信息")
+    public Result<Boolean> save(@RequestBody DeviceSaveReq req) {
+        return Result.success(deviceBiz.save(req));
+    }
+
+    @PostMapping("/detail")
+    @Operation(summary = "大模型后台-设备详情")
+    public Result<DeviceInfoDTO> detail(@RequestBody DeviceIdReq req) {
+        return Result.success(deviceBiz.detail(req));
     }
 
     @PostMapping("/bind")
@@ -42,18 +61,6 @@ public class DeviceController {
     @Operation(summary = "解绑设备")
     public Result<Boolean> unbind(@RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.unbind(req));
-    }
-
-    @PostMapping("/detail")
-    @Operation(summary = "设备详情")
-    public Result<DeviceInfoDTO> detail(@RequestBody DeviceIdReq req) {
-        return Result.success(deviceBiz.detail(req));
-    }
-
-    @PostMapping("/statusUpdate")
-    @Operation(summary = "设备状态更新")
-    public Result<Boolean> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
-        return Result.success(deviceBiz.statusUpdate(req));
     }
 
     @PostMapping("/bindList")
