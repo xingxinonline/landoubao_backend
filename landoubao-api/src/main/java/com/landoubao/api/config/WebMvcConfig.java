@@ -57,6 +57,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .addPathPatterns(API_PATH_LIST)
                 .excludePathPatterns(
                         "/wechatLogin", // 登录接口
+                        "/getCode", //获取设备验证码
                         "/doc.html",             // Knife4j 文档页面
                         "/swagger-ui/**",       // Swagger UI 页面
                         "/v3/api-docs/**",      // Springdoc OpenAPI 数据接口
