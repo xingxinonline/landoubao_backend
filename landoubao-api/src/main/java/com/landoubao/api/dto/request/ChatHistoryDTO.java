@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 public class ChatHistoryDTO {
 
     @Schema(description =  "设备唯一ID", required = true, example = "DVC-2024X")
-    private String deviceUid;
+    private String deviceId;
 
     @Schema(description =  "发送人角色：用户-user，设备-device", required = true, example = "USER")
     @TableField("sender_role")

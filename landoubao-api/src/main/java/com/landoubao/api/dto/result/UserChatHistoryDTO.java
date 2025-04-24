@@ -18,7 +18,7 @@ public class UserChatHistoryDTO {
     private Long userId;
 
     @Schema(description =  "设备唯一ID", required = true, example = "DVC-2024X")
-    private String deviceUid;
+    private String deviceId;
 
     @Schema(description =  "发送人角色", required = true, example = "USER")
     @TableField("sender_role")

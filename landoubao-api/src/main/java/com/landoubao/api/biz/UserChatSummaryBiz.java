@@ -1,6 +1,6 @@
 package com.landoubao.api.biz;
 
-import com.landoubao.api.dto.request.DeviceIdReq;
+import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 
 public interface UserChatSummaryBiz {
     /**
@@ -8,5 +8,5 @@ public interface UserChatSummaryBiz {
      * @param req
      * @return
      */
-    void save(DeviceIdReq req);
+    boolean save(UserChatDailySummarySaveReq req);
 }
