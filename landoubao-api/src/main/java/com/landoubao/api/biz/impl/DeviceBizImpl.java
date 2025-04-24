@@ -23,6 +23,7 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -56,6 +57,7 @@ public class DeviceBizImpl implements DeviceBiz {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Boolean bind(DeviceBindReq req) {
         String redisKey = RedisConstant.DEVICE_CODE_KEY + req.getCode();
         // 验证码是否存在
@@ -86,10 +88,13 @@ public class DeviceBizImpl implements DeviceBiz {
         userDeviceBindDO.setBindTime(new Date());
         userDeviceBindDO.setBindCode(req.getCode());
         userDeviceBindService.save(userDeviceBindDO);
+        deviceInfoDO.setBindStatus(1);
+        deviceInfoService.updateById(deviceInfoDO);
         return Boolean.TRUE;
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Boolean unbind(DeviceIdReq req) {
         LambdaQueryWrapper<UserDeviceBindDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.eq(UserDeviceBindDO::getUserId, UserContextHolder.getUserId());
@@ -102,6 +107,11 @@ public class DeviceBizImpl implements DeviceBiz {
         lambdaUpdateWrapper.in(UserDeviceBindDO::getId, list.stream().map(UserDeviceBindDO::getId).toList());
         lambdaUpdateWrapper.set(UserDeviceBindDO::getBindStatus, 0);
         userDeviceBindService.update(lambdaUpdateWrapper);
+
+        deviceInfoService.update(new LambdaUpdateWrapper<DeviceInfoDO>()
+                .eq(DeviceInfoDO::getDeviceId, req.getDeviceId())
+                .set(DeviceInfoDO::getBindStatus, 0)
+        );
         return Boolean.TRUE;
     }
 
