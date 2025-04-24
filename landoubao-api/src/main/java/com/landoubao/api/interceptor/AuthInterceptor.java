@@ -19,6 +19,8 @@ public class AuthInterceptor implements HandlerInterceptor {
     @Resource
     private RedisService redisService;
 
+    private static final String TOKEN_PREFIX = "Bearer ";
+
     // 此方法会在 controller 方法执行前被调用
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -28,7 +30,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         logger.info("请求路径: {}, Token: {}", uri, token); // 添加日志输出
 
         // 放行登录请求
-        if (uri.contains("/api/auth/wechatLogin") || uri.contains("doc.html")) {
+        if (uri.contains("wechatLogin") || uri.contains("doc.html")) {
             return true;
         }
         // 示例：简单判断 token 是否存在（你可以替换为 JWT 验证）
@@ -37,15 +39,15 @@ public class AuthInterceptor implements HandlerInterceptor {
             response.getWriter().write("Unauthorized: Missing token");
             return false;
         }
+        token = token.replace(TOKEN_PREFIX, "");
         if (redisService.userTokenExists(token)) {
+            Long userId = JwtUtil.parseToken(token);
+            UserContextHolder.setUserId(userId);
+        }else {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Unauthorized: Token 已过期");
+            response.getWriter().write("Unauthorized: Token invalid");
             return false;
         }
-
-        // TODO: 校验 token 是否有效，比如解析 JWT 或查数据库等
-        Long userId = JwtUtil.parseToken(token);
-        UserContextHolder.setUserId(userId);
         return true;
     }
 }

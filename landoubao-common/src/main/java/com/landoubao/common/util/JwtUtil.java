@@ -20,7 +20,7 @@ public class JwtUtil {
     public static Long parseToken(String token) {
         Claims claims = Jwts.parser()
                 .setSigningKey(SECRET)
-                .parseClaimsJws(token.replace("Bearer ", ""))
+                .parseClaimsJws(token)
                 .getBody();
 
         return Long.parseLong(claims.getSubject());

@@ -35,6 +35,14 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "classpath:/META-INF/resources/"
     };
 
+    public static final String[] API_PATH_LIST = new String[]{
+            "/auth/**",
+            "/device/**",
+            "/chatHistory/**",
+            "/chat/**",
+            "/user/**"
+    };
+
     @Autowired
     private AuthInterceptor authInterceptor;
 
@@ -46,9 +54,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns("/api/**")
+                .addPathPatterns(API_PATH_LIST)
                 .excludePathPatterns(
-                        "/api/auth/wechatLogin", // 登录接口
+                        "/wechatLogin", // 登录接口
                         "/doc.html",             // Knife4j 文档页面
                         "/swagger-ui/**",       // Swagger UI 页面
                         "/v3/api-docs/**",      // Springdoc OpenAPI 数据接口

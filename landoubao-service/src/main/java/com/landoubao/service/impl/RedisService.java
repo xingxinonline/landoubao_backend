@@ -27,6 +27,7 @@ public class RedisService {
     }
 
     public boolean userTokenExists(String token) {
-        return StringUtils.isNotEmpty(stringRedisTemplate.opsForValue().get(RedisConstant.USER_TOKEN_KEY + token));
+        String userId = stringRedisTemplate.opsForValue().get(RedisConstant.USER_TOKEN_KEY + token);
+        return StringUtils.isNotEmpty(userId);
     }
 }
