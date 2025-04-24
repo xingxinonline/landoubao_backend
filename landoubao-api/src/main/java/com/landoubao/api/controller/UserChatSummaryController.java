@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/chat/summary")
-@Tag(name ="小程序-对话相关")
+@Tag(name ="小程序-对话总结相关")
 public class UserChatSummaryController {
 
     @Resource
