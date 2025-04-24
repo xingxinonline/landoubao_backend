@@ -6,22 +6,26 @@ import com.landoubao.service.impl.RedisService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
 
+    private static final Logger logger = LoggerFactory.getLogger(AuthInterceptor.class);
+
     @Resource
     private RedisService redisService;
-
-
 
     // 此方法会在 controller 方法执行前被调用
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String token = request.getHeader("Authorization");
         String uri = request.getRequestURI();
+
+        logger.info("请求路径: {}, Token: {}", uri, token); // 添加日志输出
 
         // 放行登录请求
         if (uri.contains("/api/auth/wechatLogin") || uri.contains("doc.html")) {

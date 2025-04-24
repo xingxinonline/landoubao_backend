@@ -1,6 +1,7 @@
 package com.landoubao.api.config;
 
 import com.landoubao.api.interceptor.AuthInterceptor;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
@@ -36,6 +37,11 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Autowired
     private AuthInterceptor authInterceptor;
+
+    @PostConstruct
+    public void init() {
+        System.out.println("拦截器是否为 null: " + (authInterceptor == null));
+    }
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
