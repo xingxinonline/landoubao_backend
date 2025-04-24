@@ -6,6 +6,7 @@ import com.landoubao.api.dto.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +22,7 @@ public class UserChatSummaryController {
 
     @PostMapping("/save")
     @Operation(summary = "大模型后台-保存每日对话总结")
-    public Result<Boolean> save(@RequestBody UserChatDailySummarySaveReq req){
+    public Result<Boolean> save(@Validated @RequestBody UserChatDailySummarySaveReq req){
         return Result.success();
     }
 }

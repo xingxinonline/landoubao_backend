@@ -8,6 +8,7 @@ import com.landoubao.service.WechatAuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,7 +24,7 @@ public class AuthController {
 
     @PostMapping("/wechatLogin")
     @Operation(summary = "微信登录")
-    public Result<AuthTokenResp> login(@RequestBody WecahtLoginReq req) {
+    public Result<AuthTokenResp> login(@Validated @RequestBody WecahtLoginReq req) {
         JSONObject userInfoJson = JSONObject.parseObject(JSONObject.toJSONString(req.getUserInfo()));
         String token = wechatAuthService.login(req.getCode(), userInfoJson);
         AuthTokenResp authTokenResp = new AuthTokenResp();

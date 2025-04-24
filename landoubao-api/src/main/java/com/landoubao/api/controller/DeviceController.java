@@ -11,6 +11,7 @@ import com.landoubao.api.dto.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,38 +29,38 @@ public class DeviceController {
 
     @PostMapping("/getCode")
     @Operation(summary = "大模型后台-获取验证码")
-    public Result<DeviceCodeResp> getCode(@RequestBody DeviceIdReq req) {
+    public Result<DeviceCodeResp> getCode(@Validated @RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.getCode(req));
     }
 
     @PostMapping("/statusUpdate")
     @Operation(summary = "大模型后台-设备状态更新")
-    public Result<Boolean> statusUpdate(@RequestBody DeviceIdStatusUpdateReq req) {
+    public Result<Boolean> statusUpdate(@Validated @RequestBody DeviceIdStatusUpdateReq req) {
         return Result.success(deviceBiz.statusUpdate(req));
     }
 
     @PostMapping("/save")
     @Operation(summary = "大模型后台-保存设备信息")
-    public Result<Boolean> save(@RequestBody DeviceSaveReq req) {
+    public Result<Boolean> save(@Validated @RequestBody DeviceSaveReq req) {
         return Result.success(deviceBiz.save(req));
     }
 
     @PostMapping("/detail")
     @Operation(summary = "大模型后台-设备详情")
-    public Result<DeviceInfoDTO> detail(@RequestBody DeviceIdReq req) {
+    public Result<DeviceInfoDTO> detail(@Validated @RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.detail(req));
     }
 
     @PostMapping("/bind")
     @Operation(summary = "绑定设备")
-    public Result<Void> bind(@RequestBody DeviceBindReq req) {
+    public Result<Void> bind(@Validated @RequestBody DeviceBindReq req) {
         deviceBiz.bind(req);
         return Result.success();
     }
 
     @PostMapping("/unbind")
     @Operation(summary = "解绑设备")
-    public Result<Boolean> unbind(@RequestBody DeviceIdReq req) {
+    public Result<Boolean> unbind(@Validated @RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.unbind(req));
     }
 
