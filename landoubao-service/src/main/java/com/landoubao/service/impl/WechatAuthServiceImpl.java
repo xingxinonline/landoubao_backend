@@ -49,6 +49,10 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
             user.setCreateTime(LocalDateTime.now());
             userInfoService.save(user);
+        }else {
+            user.setNickname(userInfoJson.getString("nickname"));
+            user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
+            userInfoService.updateById(user);
         }
         // 生成 token 并缓存
         String token = JwtUtil.generateToken(user.getId());
