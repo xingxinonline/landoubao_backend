@@ -45,7 +45,7 @@ public class WechatAuthServiceImpl implements WechatAuthService {
         if (user == null) {
             user = new UserInfoDO();
             user.setWechatOpenid(openid);
-            user.setNickname(userInfoJson.getString("nickName"));
+            user.setNickname(userInfoJson.getString("nickname"));
             user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
             user.setCreateTime(LocalDateTime.now());
             userInfoService.save(user);
