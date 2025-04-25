@@ -10,9 +10,11 @@ import jakarta.annotation.Resource;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Service
 public class WechatAuthServiceImpl implements WechatAuthService {
@@ -49,7 +51,7 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
             user.setCreateTime(LocalDateTime.now());
             userInfoService.save(user);
-        }else {
+        }else if (!Objects.equals(userInfoJson.getString("nickname"), user.getNickname()) || !Objects.equals(userInfoJson.getString("avatarUrl"), user.getAvatarUrl())){
             user.setNickname(userInfoJson.getString("nickname"));
             user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
             userInfoService.updateById(user);
