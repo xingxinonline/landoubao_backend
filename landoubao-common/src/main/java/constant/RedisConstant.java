@@ -15,4 +15,9 @@ public interface RedisConstant {
      * 设备验证码key
      */
     String DEVICE_CODE_KEY = "device_code:";
+
+    /**
+     * 设备信息key
+     */
+    String DEVICE_INFO_KEY = "device_info:";
 }

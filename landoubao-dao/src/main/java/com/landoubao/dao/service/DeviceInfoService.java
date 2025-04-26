@@ -4,4 +4,10 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.landoubao.dao.dataobject.DeviceInfoDO;
 
 public interface DeviceInfoService extends IService<DeviceInfoDO> {
+    /**
+     * 根据设备ID查询设备信息
+     * @param deviceId
+     * @return
+     */
+    DeviceInfoDO  getByDeviceId(String deviceId);
 }

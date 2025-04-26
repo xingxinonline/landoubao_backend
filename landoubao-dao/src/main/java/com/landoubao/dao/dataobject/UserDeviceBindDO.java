@@ -21,6 +21,8 @@ public class UserDeviceBindDO {
     private Long userId;
     @Schema(description = "设备唯一ID")
     private String deviceId;
+    @Schema(description = "设备名称")
+    private String deviceName;
     @Schema(description = "绑定验证码")
     private String bindCode;
     @Schema(description = "绑定状态：1-已绑定，0-已解绑")

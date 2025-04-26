@@ -1,10 +1,7 @@
 package com.landoubao.api.controller;
 
 import com.landoubao.api.biz.DeviceBiz;
-import com.landoubao.api.dto.request.DeviceBindReq;
-import com.landoubao.api.dto.request.DeviceIdReq;
-import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
-import com.landoubao.api.dto.request.DeviceSaveReq;
+import com.landoubao.api.dto.request.*;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.api.dto.result.Result;
@@ -62,6 +59,12 @@ public class DeviceController {
     @Operation(summary = "解绑设备")
     public Result<Boolean> unbind(@Validated @RequestBody DeviceIdReq req) {
         return Result.success(deviceBiz.unbind(req));
+    }
+
+    @PostMapping("/updateUserDeviceInfo")
+    @Operation(summary = "更新用户设备心信息")
+    public Result<Boolean> updateUserDeviceInfo(@Validated @RequestBody UserDeviceUpdateReq req) {
+        return Result.success(deviceBiz.updateUserDeviceInfo(req));
     }
 
     @PostMapping("/bindList")

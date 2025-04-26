@@ -2,13 +2,11 @@ package com.landoubao.api.biz.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
+import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.landoubao.api.biz.DeviceBiz;
-import com.landoubao.api.dto.request.DeviceBindReq;
-import com.landoubao.api.dto.request.DeviceIdReq;
-import com.landoubao.api.dto.request.DeviceIdStatusUpdateReq;
-import com.landoubao.api.dto.request.DeviceSaveReq;
+import com.landoubao.api.dto.request.*;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
 import com.landoubao.common.enuns.ResponseCodeEnum;
@@ -21,6 +19,7 @@ import com.landoubao.dao.service.UserDeviceBindService;
 import constant.RedisConstant;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -82,6 +83,7 @@ public class DeviceBizImpl implements DeviceBiz {
         stringRedisTemplate.delete(redisKey);
         // 绑定设备
         UserDeviceBindDO userDeviceBindDO = new UserDeviceBindDO();
+        userDeviceBindDO.setDeviceName(deviceInfoDO.getDeviceName());
         userDeviceBindDO.setUserId(userId);
         userDeviceBindDO.setDeviceId(deviceId);
         userDeviceBindDO.setBindStatus(1);
@@ -122,13 +124,18 @@ public class DeviceBizImpl implements DeviceBiz {
         if (CollectionUtil.isEmpty(userDeviceBindDOS)) {
             return deviceInfoDTOS;
         }
+        Map<String, UserDeviceBindDO> userDeviceBindDOMap = userDeviceBindDOS.stream().collect(Collectors.toMap(UserDeviceBindDO::getDeviceId, Function.identity(), (k1, k2) -> k1));
         List<String> deviceIds = userDeviceBindDOS.stream().map(UserDeviceBindDO::getDeviceId).collect(Collectors.toList());
         List<DeviceInfoDO> deviceInfoDOS = deviceInfoService.listByIds(deviceIds);
         if (CollectionUtil.isEmpty(deviceInfoDOS)) {
             return deviceInfoDTOS;
         }
         deviceInfoDOS.forEach(deviceInfoDO -> {
+            UserDeviceBindDO userDeviceBindDO = userDeviceBindDOMap.get(deviceInfoDO.getDeviceId());
             DeviceInfoDTO deviceInfoDTO = BeanUtil.copyProperties(deviceInfoDO, DeviceInfoDTO.class);
+            if (userDeviceBindDO != null) {
+                deviceInfoDTO.setDeviceName(userDeviceBindDO.getDeviceName());
+            }
             deviceInfoDTOS.add(deviceInfoDTO);
         });
         return deviceInfoDTOS;
@@ -136,26 +143,52 @@ public class DeviceBizImpl implements DeviceBiz {
 
     @Override
     public DeviceInfoDTO detail(DeviceIdReq req) {
-        LambdaQueryWrapper<DeviceInfoDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
-        DeviceInfoDO byId = deviceInfoService.getOne(lambdaQueryWrapper);
+        // 查询缓存
+        String deviceInoJsonStr = stringRedisTemplate.opsForValue().get(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
+        if (StringUtils.isNotEmpty(deviceInoJsonStr)) {
+            return JSON.parseObject(deviceInoJsonStr, DeviceInfoDTO.class);
+        }
+        DeviceInfoDO byId = deviceInfoService.getByDeviceId(req.getDeviceId());
         if (byId == null) {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
         }
-        return BeanUtil.copyProperties(byId, DeviceInfoDTO.class);
+        DeviceInfoDTO deviceInfoDTO = BeanUtil.copyProperties(byId, DeviceInfoDTO.class);
+        stringRedisTemplate.opsForValue().set(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId(), JSON.toJSONString(deviceInfoDTO), 30, TimeUnit.MINUTES);
+        return deviceInfoDTO;
     }
 
     @Override
     public Boolean statusUpdate(DeviceIdStatusUpdateReq req) {
-        LambdaUpdateWrapper<DeviceInfoDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
-        lambdaUpdateWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
-        lambdaUpdateWrapper.set(DeviceInfoDO::getOnlineStatus, req.getOnlineStatus());
-        return deviceInfoService.update(lambdaUpdateWrapper);
+        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
+        DeviceInfoDO byId = deviceInfoService.getByDeviceId(req.getDeviceId());
+        if (byId == null) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        byId.setOnlineStatus(req.getOnlineStatus());
+        return deviceInfoService.updateById(byId);
     }
 
     @Override
     public Boolean save(DeviceSaveReq req) {
         DeviceInfoDO deviceInfoDO = BeanUtil.copyProperties(req, DeviceInfoDO.class);
         return deviceInfoService.save(deviceInfoDO);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean updateUserDeviceInfo(UserDeviceUpdateReq req) {
+        Long userId = UserContextHolder.getUserId();
+        // 设备信息存在
+        DeviceInfoDO byDeviceId = deviceInfoService.getByDeviceId(req.getDeviceId());
+        if (byDeviceId == null) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        if (!userDeviceBindService.checkDeviceBindStatus(userId, req.getDeviceId())) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        LambdaUpdateWrapper<UserDeviceBindDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+        lambdaUpdateWrapper.eq(UserDeviceBindDO::getUserId, userId);
+        lambdaUpdateWrapper.eq(UserDeviceBindDO::getDeviceId, req.getDeviceId());
+        return userDeviceBindService.update(lambdaUpdateWrapper);
     }
 }
