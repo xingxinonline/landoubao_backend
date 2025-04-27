@@ -1,5 +1,6 @@
 package com.landoubao.dao.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.landoubao.dao.dataobject.UserDeviceBindDO;
 import com.landoubao.dao.mapper.UserDeviceBindMapper;
@@ -14,17 +15,19 @@ public class UserDeviceBindServiceImpl
     implements UserDeviceBindService {
     @Override
     public boolean checkDeviceBindStatus(Long userId, String deviceId) {
-        return lambdaQuery()
-                .eq(UserDeviceBindDO::getUserId, userId)
-                .eq(UserDeviceBindDO::getDeviceId, deviceId)
-                .eq(UserDeviceBindDO::getBindStatus, 1)
-                .exists();
+        LambdaQueryWrapper<UserDeviceBindDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getUserId, userId);
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getDeviceId, deviceId);
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getBindStatus, 1).last("limit 1");
+        UserDeviceBindDO userDeviceBindDO = getOne(lambdaQueryWrapper);
+        return null != userDeviceBindDO;
     }
 
     @Override
     public List<UserDeviceBindDO> listByUserId(Long userId) {
-        return list(lambdaQuery()
-                .eq(UserDeviceBindDO::getUserId, userId)
-                .eq(UserDeviceBindDO::getBindStatus, 1));
+        LambdaQueryWrapper<UserDeviceBindDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getUserId, userId);
+        lambdaQueryWrapper.eq(UserDeviceBindDO::getBindStatus, 1);
+        return list(lambdaQueryWrapper);
     }
 }
