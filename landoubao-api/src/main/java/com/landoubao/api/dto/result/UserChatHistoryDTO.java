@@ -2,7 +2,7 @@ package com.landoubao.api.dto.result;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.landoubao.common.enuns.SenderRoleEnum;
+import com.landoubao.common.enums.SenderRoleEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

@@ -1,6 +1,6 @@
 package com.landoubao.api.dto.result;
 
-import com.landoubao.common.enuns.CommonResponseEnum;
+import com.landoubao.common.enums.CommonResponseEnum;
 import com.landoubao.common.exception.CommonError;
 
 import java.io.Serializable;

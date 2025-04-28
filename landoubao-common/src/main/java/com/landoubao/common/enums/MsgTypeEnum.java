@@ -1,4 +1,4 @@
-package com.landoubao.common.enuns;
+package com.landoubao.common.enums;
 
 public enum MsgTypeEnum {
         TEXT("text", "文本"),

@@ -30,6 +30,12 @@ public class DeviceInfoDTO {
      */
     @Schema(description =  "设备名称", example = "智能设备001")
     private String deviceName;
+
+    @Schema(description = "缩略图URL", example = "https://cdn.example.com/thumbnail.jpg")
+    private String avatarUrl;
+
+    @Schema(description = "设备大图URL", example = "https://cdn.example.com/detail.jpg")
+    private String detailImage;
     
     /**
      * 设备token

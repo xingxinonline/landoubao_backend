@@ -9,11 +9,13 @@ import com.landoubao.api.biz.DeviceBiz;
 import com.landoubao.api.dto.request.*;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
-import com.landoubao.common.enuns.ResponseCodeEnum;
+import com.landoubao.common.enums.ResponseCodeEnum;
 import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.UserContextHolder;
+import com.landoubao.dao.dataobject.DeviceCategoryDO;
 import com.landoubao.dao.dataobject.DeviceInfoDO;
 import com.landoubao.dao.dataobject.UserDeviceBindDO;
+import com.landoubao.dao.service.DeviceCategoryService;
 import com.landoubao.dao.service.DeviceInfoService;
 import com.landoubao.dao.service.UserDeviceBindService;
 import constant.RedisConstant;
@@ -43,6 +45,9 @@ public class DeviceBizImpl implements DeviceBiz {
 
     @Resource
     private UserDeviceBindService userDeviceBindService;
+
+    @Resource
+    private DeviceCategoryService deviceCategoryService;
 
     @Override
     public DeviceCodeResp getCode(DeviceIdReq req) {
@@ -171,6 +176,13 @@ public class DeviceBizImpl implements DeviceBiz {
     @Override
     public Boolean save(DeviceSaveReq req) {
         DeviceInfoDO deviceInfoDO = BeanUtil.copyProperties(req, DeviceInfoDO.class);
+        DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(req.getDeviceType());
+        if (byDeviceType == null) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_TYPE_NOT_EXIST);
+        }
+        deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
+        deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
+        deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
         return deviceInfoService.save(deviceInfoDO);
     }
 

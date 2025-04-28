@@ -1,4 +1,4 @@
-package com.landoubao.common.enuns;
+package com.landoubao.common.enums;
 
 public enum SenderRoleEnum {
         USER("user", "用户"),

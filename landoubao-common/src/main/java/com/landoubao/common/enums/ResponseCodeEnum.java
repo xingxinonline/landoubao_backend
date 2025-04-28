@@ -1,26 +1,30 @@
-package com.landoubao.common.enuns;
+package com.landoubao.common.enums;
 
 import com.landoubao.common.exception.CommonError;
 
 /**
- * @Author Mr.WenMing
- * @date 2022/8/20 14:54
- */
-public enum CommonResponseEnum implements CommonError {
-    SERVER_ERROR("500", "系统内部错误", "系统内部错误"),
-    OK("200", "处理成功", "处理成功"),
-    TOKEN_IS_EMPTY("1000", "Token为空，需要登录", "Token为空，需要登录"),
-    TOKEN_IS_INVALID("1001", "Invalid Token 无效token", "Invalid Token 无效token"),;
+ * @Author: Mr.WenMing Zhang
+ * @Date: 2025/04/27 17:37
+ * @Description:
+ **/
+public enum ResponseCodeEnum implements CommonError {
+    DEVICE_IS_NOT_EXIST("5001", "设备不存在", "设备不存在"),
+    DEVICE_CODE_IS_ERROR("5004", "设备验证码错误", "设备验证码错误"),
+    DEVICE_IS_BIND("5005", "设备已绑定", "设备已绑定"),
+    DEVICE_IS_UNBIND("5006", "设备未绑定", "设备未绑定"),
+    DEVICE_TYPE_NOT_EXIST("5007", "设备类型不存在", "设备类型不存在"),
+    ;
     private String code;
     private String msg;
     private String friendlyMsg;
 
-    CommonResponseEnum(String code, String msg, String friendlyMsg) {
+    ResponseCodeEnum(String code, String msg, String friendlyMsg) {
         this.code = code;
         this.msg = msg;
         this.friendlyMsg = friendlyMsg;
     }
 
+    @Override
     public String getCode() {
         return code;
     }
@@ -29,6 +33,7 @@ public enum CommonResponseEnum implements CommonError {
         this.code = code;
     }
 
+    @Override
     public String getMsg() {
         return msg;
     }
@@ -37,6 +42,7 @@ public enum CommonResponseEnum implements CommonError {
         this.msg = msg;
     }
 
+    @Override
     public String getFriendlyMsg() {
         return friendlyMsg;
     }

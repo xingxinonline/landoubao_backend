@@ -2,6 +2,8 @@ package com.landoubao.dao.dataobject;
 
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -28,7 +30,15 @@ public class DeviceInfoDO {
      * 设备名称
      */
     private String deviceName;
-    
+
+    @NotBlank(message = "设备类型不能为空")
+    private String deviceType;
+
+    @Schema(description = "缩略图URL", example = "https://cdn.example.com/thumbnail.jpg")
+    private String avatarUrl;
+
+    @Schema(description = "设备大图URL", example = "https://cdn.example.com/detail.jpg")
+    private String detailImage;
     /**
      * 设备token
      */
