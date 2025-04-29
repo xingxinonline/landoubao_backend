@@ -158,6 +158,7 @@ public class DeviceBizImpl implements DeviceBiz {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
         }
         DeviceInfoDTO deviceInfoDTO = BeanUtil.copyProperties(byId, DeviceInfoDTO.class);
+        deviceInfoDTO.setActiveDate(byId.getActiveTime());
         stringRedisTemplate.opsForValue().set(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId(), JSON.toJSONString(deviceInfoDTO), 30, TimeUnit.MINUTES);
         return deviceInfoDTO;
     }
