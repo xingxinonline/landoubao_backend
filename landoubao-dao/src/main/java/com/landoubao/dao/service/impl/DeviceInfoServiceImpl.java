@@ -18,7 +18,10 @@ public class DeviceInfoServiceImpl extends ServiceImpl<DeviceInfoMapper, DeviceI
     @Override
     public DeviceInfoDO getByDeviceId(String deviceId) {
         if (StringUtils.isNotEmpty(deviceId)) {
-            return getOne(lambdaQuery().eq(DeviceInfoDO::getDeviceId, deviceId).last("limit 1"));
+            LambdaQueryWrapper<DeviceInfoDO> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.eq(DeviceInfoDO::getDeviceId, deviceId);
+            queryWrapper.last("limit 1");
+            return getOne(queryWrapper);
         }
         return new DeviceInfoDO();
     }

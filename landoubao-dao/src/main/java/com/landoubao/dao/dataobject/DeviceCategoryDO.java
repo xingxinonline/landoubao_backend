@@ -42,4 +42,19 @@ public class DeviceCategoryDO {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     @Schema(hidden = true)
     private Date updateTime;
+    /**
+     * 创建人
+     */
+    private String createBy;
+
+    /**
+     * 更新人
+     */
+    private String updateBy;
+
+    /**
+     * 逻辑删除
+     */
+    @TableLogic
+    private Integer isDeleted;
 }
