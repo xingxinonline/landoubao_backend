@@ -95,9 +95,11 @@ public class DeviceBizImpl implements DeviceBiz {
         userDeviceBindDO.setBindTime(new Date());
         userDeviceBindDO.setBindCode(req.getCode());
         userDeviceBindService.save(userDeviceBindDO);
-        deviceInfoDO.setBindStatus(1);
-        deviceInfoDO.setActiveTime(new Date());
-        deviceInfoService.updateById(deviceInfoDO);
+        DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
+        updateDeviceInfoDO.setBindStatus(1);
+        updateDeviceInfoDO.setActiveTime(new Date());
+        updateDeviceInfoDO.setId(deviceInfoDO.getId());
+        deviceInfoService.updateById(updateDeviceInfoDO);
         return Boolean.TRUE;
     }
 
