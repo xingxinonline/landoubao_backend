@@ -49,14 +49,14 @@ public class DeviceController {
     }
 
     @PostMapping("/bindByCode")
-    @Operation(summary = "绑定设备")
+    @Operation(summary = "绑定设备-验证码")
     public Result<Void> bindByCode(@Validated @RequestBody DeviceCodeBindReq req) {
         deviceBiz.bindByCode(req);
         return Result.success();
     }
 
     @PostMapping("/bindByDeviceId")
-    @Operation(summary = "绑定设备")
+    @Operation(summary = "绑定设备-设备ID")
     public Result<Void> bindByDeviceId(@Validated @RequestBody DeviceBindReq req) {
         deviceBiz.bindByDeviceId(req);
         return Result.success();
