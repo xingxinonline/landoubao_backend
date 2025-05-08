@@ -18,7 +18,7 @@ public interface DeviceBiz {
      * 绑定设备
      * @param req
      */
-    Boolean bind(DeviceBindReq req);
+    Boolean bindByCode(DeviceCodeBindReq req);
 
     /**
      * 解绑设备
@@ -60,4 +60,10 @@ public interface DeviceBiz {
      * @return
      */
     Boolean updateUserDeviceInfo(UserDeviceUpdateReq req);
+
+    /**
+     * 绑定设备
+     * @param req
+     */
+    Boolean bindByDeviceId(DeviceBindReq req);
 }

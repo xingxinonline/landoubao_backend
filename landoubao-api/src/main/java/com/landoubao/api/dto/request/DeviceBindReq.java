@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class DeviceBindReq {
 
-    @NotEmpty(message = "验证码不能为空")
-    @Schema(description =  "验证码", required = true, example = "123456")
-    private String code;
+    @NotEmpty(message = "设备ID不能为空")
+    @Schema(description =  "设备ID", required = true, example = "123456")
+    private String deviceId;
 }

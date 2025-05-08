@@ -64,7 +64,7 @@ public class DeviceBizImpl implements DeviceBiz {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Boolean bind(DeviceBindReq req) {
+    public Boolean bindByCode(DeviceCodeBindReq req) {
         String redisKey = RedisConstant.DEVICE_CODE_KEY + req.getCode();
         // 验证码是否存在
         if (!stringRedisTemplate.hasKey(redisKey)) {
@@ -205,6 +205,39 @@ public class DeviceBizImpl implements DeviceBiz {
         LambdaUpdateWrapper<UserDeviceBindDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.eq(UserDeviceBindDO::getUserId, userId);
         lambdaUpdateWrapper.eq(UserDeviceBindDO::getDeviceId, req.getDeviceId());
-        return userDeviceBindService.update(lambdaUpdateWrapper);
+        userDeviceBindService.update(lambdaUpdateWrapper);
+        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
+        return Boolean.TRUE;
+    }
+
+    @Override
+    public Boolean bindByDeviceId(DeviceBindReq req) {
+        // 设备是否存在
+        LambdaQueryWrapper<DeviceInfoDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
+        lambdaQueryWrapper.last("limit 1");
+        DeviceInfoDO deviceInfoDO = deviceInfoService.getOne(lambdaQueryWrapper);
+        if (deviceInfoDO == null) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        // 设备是否已经绑定
+        if (deviceInfoDO.getBindStatus() == 1) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_BIND);
+        }
+        Long userId = UserContextHolder.getUserId();
+        // 绑定设备
+        UserDeviceBindDO userDeviceBindDO = new UserDeviceBindDO();
+        userDeviceBindDO.setDeviceName(deviceInfoDO.getDeviceName());
+        userDeviceBindDO.setUserId(userId);
+        userDeviceBindDO.setDeviceId(req.getDeviceId());
+        userDeviceBindDO.setBindStatus(1);
+        userDeviceBindDO.setBindTime(new Date());
+        userDeviceBindService.save(userDeviceBindDO);
+        DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
+        updateDeviceInfoDO.setBindStatus(1);
+        updateDeviceInfoDO.setActiveTime(new Date());
+        updateDeviceInfoDO.setId(deviceInfoDO.getId());
+        deviceInfoService.updateById(updateDeviceInfoDO);
+        return Boolean.TRUE;
     }
 }
