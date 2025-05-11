@@ -3,6 +3,8 @@ server:
   servlet:
     context-path: /api
 spring:
+  jackson:
+    time-zone: Asia/Shanghai
   datasource:
     url: jdbc:mysql://115.190.29.245:3306/landoubao?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     username: root
