@@ -3,6 +3,7 @@ package com.landoubao.dao.dataobject;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @TableName("feedback")  // 指定表名
@@ -15,16 +16,12 @@ public class FeedbackDO {
     private String submitContacts;
     private String submitContent;
 
-    @TableField(fill = FieldFill.INSERT)          // 插入时自动填充时间
-    private LocalDateTime createTime;
+    private Date createTime;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)   // 插入和更新时自动填充时间
-    private LocalDateTime updateTime;
+    private Date updateTime;
 
-    @TableField(fill = FieldFill.INSERT)          // 插入时填充创建人
     private String createBy;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)   // 插入和更新时填充更新人
     private String updateBy;
 
     @TableLogic(value = "0", delval = "1")        // 逻辑删除（0未删除，1已删除）
