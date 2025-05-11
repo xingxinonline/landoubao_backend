@@ -2,6 +2,8 @@ package com.landoubao.service.impl;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.landoubao.common.config.WechatMiniProgramProperties;
+import com.landoubao.common.enums.ResponseCodeEnum;
+import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.JwtUtil;
 import com.landoubao.dao.dataobject.UserInfoDO;
 import com.landoubao.dao.service.UserInfoService;
@@ -34,16 +36,16 @@ public class WechatAuthServiceImpl implements WechatAuthService {
         try {
             session = getSessionInfo(code);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new BaseCoreException(ResponseCodeEnum.LOGIN_FAILED);
         }
         String openid = session.getString("openid");
 
         if (openid == null) {
-            throw new RuntimeException("获取openid失败：" + session.toJSONString());
+            throw new BaseCoreException(ResponseCodeEnum.LOGIN_FAILED);
         }
-
         // 查询用户
         UserInfoDO user = userInfoService.getByWechatOpenid(openid);
+        String token = null;
         if (user == null) {
             user = new UserInfoDO();
             user.setWechatOpenid(openid);
@@ -51,14 +53,23 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
             user.setCreateTime(LocalDateTime.now());
             userInfoService.save(user);
-        }else if (!Objects.equals(userInfoJson.getString("nickname"), user.getNickname()) || !Objects.equals(userInfoJson.getString("avatarUrl"), user.getAvatarUrl())){
-            user.setNickname(userInfoJson.getString("nickname"));
-            user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
-            userInfoService.updateById(user);
+            // 生成 token 并缓存
+            token = JwtUtil.generateToken(user.getId());
+            redisService.saveUserToken(user.getId(), token);
+        }else {
+            if (!Objects.equals(userInfoJson.getString("nickname"), user.getNickname()) || !Objects.equals(userInfoJson.getString("avatarUrl"), user.getAvatarUrl())){
+                user.setNickname(userInfoJson.getString("nickname"));
+                user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
+                userInfoService.updateById(user);
+            }
+            String userToken = redisService.getUserToken(user.getId());
+            if (StringUtils.isNotEmpty(userToken)) {
+                token = userToken;
+            }else {
+                token = JwtUtil.generateToken(user.getId());
+                redisService.saveUserToken(user.getId(), token);
+            }
         }
-        // 生成 token 并缓存
-        String token = JwtUtil.generateToken(user.getId());
-        redisService.saveUserToken(token);
         return token;
     }
 
@@ -76,7 +87,7 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             return JSONObject.parseObject(response.body().string());
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new BaseCoreException(ResponseCodeEnum.LOGIN_FAILED);
         }
     }
 }

@@ -12,6 +12,11 @@ public interface RedisConstant {
     String USER_TOKEN_KEY = "user_token:";
 
     /**
+     * 用户id token
+     */
+    String USER_ID_TOKEN_KEY = "user_id_token:";
+
+    /**
      * 设备验证码key
      */
     String DEVICE_CODE_KEY = "device_code:";

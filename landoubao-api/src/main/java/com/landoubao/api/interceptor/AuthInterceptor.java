@@ -6,10 +6,13 @@ import com.landoubao.service.impl.RedisService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
+
+import java.util.Objects;
 
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
@@ -40,10 +43,18 @@ public class AuthInterceptor implements HandlerInterceptor {
             return false;
         }
         token = token.replace(TOKEN_PREFIX, "");
-        if (redisService.userTokenExists(token)) {
-            Long userId = JwtUtil.parseToken(token);
-            UserContextHolder.setUserId(userId);
-        }else {
+        Long userId;
+        try {
+            userId = JwtUtil.parseToken(token);
+        } catch (Exception e) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write("Unauthorized: Token parse failed");
+            return false;
+        }
+
+        UserContextHolder.setUserId(userId);
+        String userToken = redisService.getUserToken(userId);
+        if (StringUtils.isEmpty(userToken) || !Objects.equals(token, userToken)) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: Token invalid");
             return false;

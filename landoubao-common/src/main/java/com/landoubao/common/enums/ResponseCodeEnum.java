@@ -13,6 +13,7 @@ public enum ResponseCodeEnum implements CommonError {
     DEVICE_IS_BIND("5005", "设备已绑定", "设备已绑定"),
     DEVICE_IS_UNBIND("5006", "设备未绑定", "设备未绑定"),
     DEVICE_TYPE_NOT_EXIST("5007", "设备类型不存在", "设备类型不存在"),
+    LOGIN_FAILED("5008", "登录失败", "登录失败"),
     ;
     private String code;
     private String msg;

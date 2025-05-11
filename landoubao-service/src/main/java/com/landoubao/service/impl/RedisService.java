@@ -22,12 +22,11 @@ public class RedisService {
         stringRedisTemplate.opsForValue().set(RedisConstant.ACCESS_TOKEN_KEY, accessToken, expirationTime, timeUnit);
     }
 
-    public void saveUserToken(String token) {
-        stringRedisTemplate.opsForValue().set(RedisConstant.USER_TOKEN_KEY + token, "1", 7, TimeUnit.DAYS);
+    public void saveUserToken(Long userId, String token) {
+        stringRedisTemplate.opsForValue().set(RedisConstant.USER_TOKEN_KEY + userId, token, 7, TimeUnit.DAYS);
     }
 
-    public boolean userTokenExists(String token) {
-        String userId = stringRedisTemplate.opsForValue().get(RedisConstant.USER_TOKEN_KEY + token);
-        return StringUtils.isNotEmpty(userId);
+    public String getUserToken(Long userId) {
+        return stringRedisTemplate.opsForValue().get(RedisConstant.USER_TOKEN_KEY + userId);
     }
 }
