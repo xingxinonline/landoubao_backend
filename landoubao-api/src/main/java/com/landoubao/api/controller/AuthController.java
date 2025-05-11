@@ -23,12 +23,19 @@ public class AuthController {
     private WechatAuthService wechatAuthService;
 
     @PostMapping("/wechatLogin")
-    @Operation(summary = "微信登录")
-    public Result<AuthTokenResp> login(@Validated @RequestBody WecahtLoginReq req) {
+    @Operation(summary = "微信-登录")
+    public Result<AuthTokenResp> wechatLogin(@Validated @RequestBody WecahtLoginReq req) {
         JSONObject userInfoJson = JSONObject.parseObject(JSONObject.toJSONString(req.getUserInfo()));
         String token = wechatAuthService.login(req.getCode(), userInfoJson);
         AuthTokenResp authTokenResp = new AuthTokenResp();
         authTokenResp.setToken(token);
         return Result.success(authTokenResp);
+    }
+
+    @PostMapping("/wechatLogout")
+    @Operation(summary = "微信-退出登录")
+    public Result<Void> wechatLogout() {
+        wechatAuthService.logout();
+        return Result.success();
     }
 }

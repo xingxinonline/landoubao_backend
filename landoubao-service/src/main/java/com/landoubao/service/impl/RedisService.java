@@ -29,4 +29,8 @@ public class RedisService {
     public String getUserToken(Long userId) {
         return stringRedisTemplate.opsForValue().get(RedisConstant.USER_TOKEN_KEY + userId);
     }
+
+    public boolean delUserToken(Long userId) {
+        return stringRedisTemplate.delete(RedisConstant.USER_TOKEN_KEY + userId);
+    }
 }

@@ -5,6 +5,7 @@ import com.landoubao.common.config.WechatMiniProgramProperties;
 import com.landoubao.common.enums.ResponseCodeEnum;
 import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.JwtUtil;
+import com.landoubao.common.util.UserContextHolder;
 import com.landoubao.dao.dataobject.UserInfoDO;
 import com.landoubao.dao.service.UserInfoService;
 import com.landoubao.service.WechatAuthService;
@@ -71,6 +72,12 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             }
         }
         return token;
+    }
+
+    @Override
+    public void logout() {
+        Long userId = UserContextHolder.getUserId();
+        redisService.delUserToken(userId);
     }
 
     @Override
