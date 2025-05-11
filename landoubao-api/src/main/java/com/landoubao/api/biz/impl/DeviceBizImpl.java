@@ -246,6 +246,7 @@ public class DeviceBizImpl implements DeviceBiz {
         updateDeviceInfoDO.setBindStatus(1);
         updateDeviceInfoDO.setActiveTime(new Date());
         updateDeviceInfoDO.setId(deviceInfoDO.getId());
+        updateDeviceInfoDO.setOnlineStatus(1);
         deviceInfoService.updateById(updateDeviceInfoDO);
         return Boolean.TRUE;
     }
