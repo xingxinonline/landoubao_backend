@@ -10,6 +10,7 @@ import com.landoubao.dao.service.UserInfoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,10 +38,22 @@ public class UserController {
         Long userId = UserContextHolder.getUserId();
         UserInfoDO updateUserInfo = new UserInfoDO();
         updateUserInfo.setId(userId);
-        updateUserInfo.setNickname(req.getNickname());
-        updateUserInfo.setGender(req.getGender());
-        updateUserInfo.setBirthday(req.getBirthday());
-        userInfoService.updateById(updateUserInfo);
+        boolean isUpdate = false;
+        if (StringUtils.isNotEmpty(req.getNickname())) {
+            updateUserInfo.setNickname(req.getNickname());
+            isUpdate =  true;
+        }
+        if (req.getGender() != null) {
+            updateUserInfo.setGender(req.getGender());
+            isUpdate =  true;
+        }
+        if (req.getBirthday() != null) {
+            updateUserInfo.setBirthday(req.getBirthday());
+            isUpdate =  true;
+        }
+        if (isUpdate) {
+            userInfoService.updateById(updateUserInfo);
+        }
         return Result.success(BeanUtil.copyProperties(userInfoService.getById(userId), UserInfoDTO.class));
     }
 }
