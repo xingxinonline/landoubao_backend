@@ -187,7 +187,7 @@ public class DeviceBizImpl implements DeviceBiz {
         deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
         deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
         deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
-        return deviceInfoService.save(deviceInfoDO);
+        return deviceInfoService.saveOrUpdate(deviceInfoDO);
     }
 
     @Override
@@ -217,8 +217,17 @@ public class DeviceBizImpl implements DeviceBiz {
         lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
         lambdaQueryWrapper.last("limit 1");
         DeviceInfoDO deviceInfoDO = deviceInfoService.getOne(lambdaQueryWrapper);
+
+        // 保存设备 默认都是蓝豆包设备
         if (deviceInfoDO == null) {
-            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+            DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(1);
+            deviceInfoDO = new DeviceInfoDO();
+            deviceInfoDO.setDeviceId(req.getDeviceId());
+            deviceInfoDO.setDeviceType(1);
+            deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
+            deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
+            deviceInfoDO.setBindStatus(0);
+            deviceInfoService.save(deviceInfoDO);
         }
         // 设备是否已经绑定
         if (deviceInfoDO.getBindStatus() == 1) {

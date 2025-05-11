@@ -6,9 +6,11 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @TableName("user_info")  // 指定数据库表名
@@ -22,6 +24,12 @@ public class UserInfoDO {
 
     @TableField("nickname")
     private String nickname;
+
+    @Schema(description = "生日", example = "2013-01-01")
+    private Date birthday;
+
+    @Schema(description = "性别 0女 1男", example = "1")
+    private Integer gender;
 
     @TableField("avatar_url")
     private String avatarUrl;

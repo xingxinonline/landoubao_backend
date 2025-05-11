@@ -1,6 +1,7 @@
 package com.landoubao.api.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.landoubao.api.dto.request.UserInfoSaveReq;
 import com.landoubao.api.dto.result.Result;
 import com.landoubao.api.dto.result.UserInfoDTO;
 import com.landoubao.common.util.UserContextHolder;
@@ -10,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,5 +29,18 @@ public class UserController {
         Long userId = UserContextHolder.getUserId();
         UserInfoDO byId = userInfoService.getById(userId);
         return Result.success(BeanUtil.copyProperties(byId, UserInfoDTO.class));
+    }
+
+    @PostMapping("/saveUserInfo")
+    @Operation(summary = "保存用户信息")
+    public Result<UserInfoDTO> saveUserInfo(@RequestBody UserInfoSaveReq req) {
+        Long userId = UserContextHolder.getUserId();
+        UserInfoDO updateUserInfo = new UserInfoDO();
+        updateUserInfo.setId(userId);
+        updateUserInfo.setNickname(req.getNickname());
+        updateUserInfo.setGender(req.getGender());
+        updateUserInfo.setBirthday(req.getBirthday());
+        userInfoService.updateById(updateUserInfo);
+        return Result.success(BeanUtil.copyProperties(userInfoService.getById(userId), UserInfoDTO.class));
     }
 }

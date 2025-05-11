@@ -1,5 +1,7 @@
 package com.landoubao.dao.dataobject;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -19,6 +21,7 @@ public class DeviceInfoDO {
     /**
      * 主键ID
      */
+    @TableId(type = IdType.AUTO)
     private Long id;
     
     /**
@@ -32,7 +35,7 @@ public class DeviceInfoDO {
     private String deviceName;
 
     @NotBlank(message = "设备类型不能为空")
-    private String deviceType;
+    private Integer deviceType;
 
     @Schema(description = "缩略图URL", example = "https://cdn.example.com/thumbnail.jpg")
     private String avatarUrl;

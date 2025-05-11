@@ -20,7 +20,7 @@ public class DeviceCategoryDO {
     @Schema(description = "设备类型", required = true, example = "1-蓝豆包")
     @TableField("device_type")
     @NotBlank(message = "设备类型不能为空")
-    private String deviceType;
+    private Integer deviceType;
 
     @Schema(description = "设备显示名称", required = true, example = "蓝豆包智能终端")
     @NotBlank(message = "设备名称不能为空")
