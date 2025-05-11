@@ -51,14 +51,13 @@ public class AuthInterceptor implements HandlerInterceptor {
             response.getWriter().write("Unauthorized: Token parse failed");
             return false;
         }
-
-        UserContextHolder.setUserId(userId);
         String userToken = redisService.getUserToken(userId);
         if (StringUtils.isEmpty(userToken) || !Objects.equals(token, userToken)) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: Token invalid");
             return false;
         }
+        UserContextHolder.setUserId(userId);
         return true;
     }
 }
