@@ -17,7 +17,6 @@ public class DeviceSaveReq {
     @NotEmpty(message = "设备ID不能为空")
     private String deviceId;
 
-    @NotNull(message = "设备类型不能为空")
     @Schema(description =  "设备类型", example = "1-蓝豆包")
     private Integer deviceType;
 

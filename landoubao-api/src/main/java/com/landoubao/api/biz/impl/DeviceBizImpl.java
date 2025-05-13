@@ -49,6 +49,8 @@ public class DeviceBizImpl implements DeviceBiz {
     @Resource
     private DeviceCategoryService deviceCategoryService;
 
+    private final Integer LAN_DOU_BAO_DEVICE_TYPE = 1;
+
     @Override
     public DeviceCodeResp getCode(DeviceIdReq req) {
         DeviceCodeResp deviceCodeResp = new DeviceCodeResp();
@@ -180,7 +182,7 @@ public class DeviceBizImpl implements DeviceBiz {
     @Override
     public Boolean save(DeviceSaveReq req) {
         DeviceInfoDO deviceInfoDO = BeanUtil.copyProperties(req, DeviceInfoDO.class);
-        DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(req.getDeviceType());
+        DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(LAN_DOU_BAO_DEVICE_TYPE);
         if (byDeviceType == null) {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_TYPE_NOT_EXIST);
         }
