@@ -190,9 +190,12 @@ public class DeviceBizImpl implements DeviceBiz {
         if (byDeviceId != null) {
             DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
             updateDeviceInfoDO.setId(byDeviceId.getId());
-            updateDeviceInfoDO.setMacAddress(req.getMacAddress());
-            updateDeviceInfoDO.setFirmwareVersion(req.getFirmwareVersion());
-            return deviceInfoService.updateById(updateDeviceInfoDO);
+            if (StringUtils.isNotEmpty(req.getMacAddress()) || StringUtils.isNotEmpty(req.getFirmwareVersion())) {
+                updateDeviceInfoDO.setMacAddress(req.getMacAddress());
+                updateDeviceInfoDO.setFirmwareVersion(req.getFirmwareVersion());
+                return deviceInfoService.updateById(updateDeviceInfoDO);
+            }
+            return Boolean.TRUE;
         }else {
             deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
             deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
