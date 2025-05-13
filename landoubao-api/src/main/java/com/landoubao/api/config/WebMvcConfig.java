@@ -2,6 +2,7 @@ package com.landoubao.api.config;
 
 import com.landoubao.api.interceptor.AuthInterceptor;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
@@ -43,7 +44,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/user/**"
     };
 
-    @Autowired
+    @Resource
     private AuthInterceptor authInterceptor;
 
     @PostConstruct
