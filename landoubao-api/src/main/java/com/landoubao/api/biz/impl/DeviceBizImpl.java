@@ -184,10 +184,20 @@ public class DeviceBizImpl implements DeviceBiz {
         if (byDeviceType == null) {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_TYPE_NOT_EXIST);
         }
-        deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
-        deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
-        deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
-        return deviceInfoService.saveOrUpdate(deviceInfoDO);
+        DeviceInfoDO byDeviceId = deviceInfoService.getByDeviceId(req.getDeviceId());
+        if (byDeviceId != null) {
+            DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
+            updateDeviceInfoDO.setId(byDeviceId.getId());
+            updateDeviceInfoDO.setMacAddress(req.getMacAddress());
+            updateDeviceInfoDO.setFirmwareVersion(req.getFirmwareVersion());
+            return deviceInfoService.updateById(updateDeviceInfoDO);
+        }else {
+            deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
+            deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
+            deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
+            deviceInfoService.save(deviceInfoDO);
+            return Boolean.TRUE;
+        }
     }
 
     @Override
