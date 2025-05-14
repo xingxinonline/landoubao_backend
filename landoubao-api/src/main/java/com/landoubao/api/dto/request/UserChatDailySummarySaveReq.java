@@ -4,6 +4,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 @Schema(description = "对话日报汇总保存传输对象")
 @Data
@@ -14,8 +17,13 @@ public class UserChatDailySummarySaveReq {
     @NotEmpty(message = "设备唯一ID不能为空")
     private String deviceId;
 
-    @Schema(description =  "汇总日期(格式:YYYYMMDD)", required = true, example = "20250416")
-    private Integer summaryDate;
+    @Schema(description =  "汇总区间开始日期", required = true, example = "2025-05-05")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date startDate;
+
+    @Schema(description =  "汇总区间结束日期", required = true, example = "2025-05-09")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date endDate;
 
     @Schema(description =  "总消息条数", example = "50")
     private Integer totalMessages;

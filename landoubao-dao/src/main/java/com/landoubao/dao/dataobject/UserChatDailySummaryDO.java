@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -29,10 +30,11 @@ public class UserChatDailySummaryDO {
      */
     private String deviceId;
 
-    /**
-     * 汇总日期(格式:YYYYMMDD)
-     */
-    private Integer summaryDate;
+    @Schema(description =  "汇总区间开始日期", required = true, example = "2025-05-05")
+    private Date startDate;
+
+    @Schema(description =  "汇总区间结束日期", required = true, example = "2025-05-09")
+    private Date endDate;
 
     /**
      * 总消息条数

@@ -3,6 +3,7 @@ package com.landoubao.api.controller;
 import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.Result;
+import com.landoubao.api.dto.result.UserChatDailySummaryDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
@@ -21,8 +22,14 @@ public class UserChatSummaryController {
     private UserChatSummaryBiz userChatSummaryBiz;
 
     @PostMapping("/save")
-    @Operation(summary = "大模型后台-保存每日对话总结")
+    @Operation(summary = "大模型后台-保存成长报告")
     public Result<Boolean> save(@Validated @RequestBody UserChatDailySummarySaveReq req){
         return Result.success(userChatSummaryBiz.save(req));
+    }
+
+    @PostMapping("/getLastOne")
+    @Operation(summary = "小程序-获取最新成长报告")
+    public Result<UserChatDailySummaryDTO> getLastOne(){
+        return Result.success(userChatSummaryBiz.getLastOne());
     }
 }

@@ -1,8 +1,11 @@
 package com.landoubao.api.biz.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
+import com.landoubao.api.dto.result.UserChatDailySummaryDTO;
+import com.landoubao.common.util.UserContextHolder;
 import com.landoubao.dao.dataobject.UserChatDailySummaryDO;
 import com.landoubao.dao.service.UserChatDailySummaryService;
 import jakarta.annotation.Resource;
@@ -16,5 +19,17 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
     public boolean save(UserChatDailySummarySaveReq req) {
         UserChatDailySummaryDO userChatDailySummaryDO = BeanUtil.copyProperties(req, UserChatDailySummaryDO.class);
         return userChatDailySummaryService.save(userChatDailySummaryDO);
+    }
+
+    @Override
+    public UserChatDailySummaryDTO getLastOne() {
+        LambdaQueryWrapper<UserChatDailySummaryDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(UserChatDailySummaryDO::getUserId, UserContextHolder.getUserId());
+        lambdaQueryWrapper.orderByDesc(UserChatDailySummaryDO::getId);
+        UserChatDailySummaryDO userChatDailySummaryDO = userChatDailySummaryService.getOne(lambdaQueryWrapper);
+        if (userChatDailySummaryDO != null) {
+            return BeanUtil.copyProperties(userChatDailySummaryDO, UserChatDailySummaryDTO.class);
+        }
+        return new UserChatDailySummaryDTO();
     }
 }
