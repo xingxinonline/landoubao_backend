@@ -176,7 +176,10 @@ public class DeviceBizImpl implements DeviceBiz {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
         }
         byId.setOnlineStatus(req.getOnlineStatus());
-        deviceInfoService.updateById(byId);
+        LambdaUpdateWrapper<DeviceInfoDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+        lambdaUpdateWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
+        lambdaUpdateWrapper.set(DeviceInfoDO::getOnlineStatus, req.getOnlineStatus());
+        deviceInfoService.update(lambdaUpdateWrapper);
         stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
         return Boolean.TRUE;
     }
