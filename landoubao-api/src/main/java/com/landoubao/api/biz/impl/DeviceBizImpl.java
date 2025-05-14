@@ -171,13 +171,14 @@ public class DeviceBizImpl implements DeviceBiz {
 
     @Override
     public Boolean statusUpdate(DeviceIdStatusUpdateReq req) {
-        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
         DeviceInfoDO byId = deviceInfoService.getByDeviceId(req.getDeviceId());
         if (byId == null) {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
         }
         byId.setOnlineStatus(req.getOnlineStatus());
-        return deviceInfoService.updateById(byId);
+        deviceInfoService.updateById(byId);
+        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
+        return Boolean.TRUE;
     }
 
     @Override
@@ -264,6 +265,7 @@ public class DeviceBizImpl implements DeviceBiz {
         updateDeviceInfoDO.setId(deviceInfoDO.getId());
         updateDeviceInfoDO.setOnlineStatus(0);
         deviceInfoService.updateById(updateDeviceInfoDO);
+        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
         return Boolean.TRUE;
     }
 }
