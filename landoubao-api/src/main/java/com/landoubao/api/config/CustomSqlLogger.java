@@ -4,19 +4,13 @@ import org.apache.ibatis.logging.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import org.apache.ibatis.logging.Log;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 public class CustomSqlLogger implements Log {
     private final Logger logger;
 
-    // 添加带 String 参数的构造函数
     public CustomSqlLogger(String clazz) {
         this.logger = LoggerFactory.getLogger(clazz);
     }
 
-    // 无参构造函数（可选，但建议保留以兼容性）
     public CustomSqlLogger() {
         this.logger = LoggerFactory.getLogger(CustomSqlLogger.class);
     }
@@ -43,12 +37,16 @@ public class CustomSqlLogger implements Log {
 
     @Override
     public void debug(String s) {
-        logger.debug("SQL: {}", s);
+        if (isDebugEnabled()) {
+            logger.debug("SQL Debug: {}", s); // 确保日志输出
+        }
     }
 
     @Override
     public void trace(String s) {
-        logger.trace(s);
+        if (isTraceEnabled()) {
+            logger.trace("SQL Trace: {}", s);
+        }
     }
 
     @Override

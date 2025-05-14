@@ -49,5 +49,6 @@ logging:
     com.github.xiaoymin.knife4j: DEBUG
     org.springdoc: DEBUG
     org.springframework.web.servlet.resource: TRACE
-    com.baomidou.mybatisplus: debug
+    com.baomidou.mybatisplus: DEBUG  # MyBatis-Plus 核心包
+    com.landoubao: DEBUG
 
