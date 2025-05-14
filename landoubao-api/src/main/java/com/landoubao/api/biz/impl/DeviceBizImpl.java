@@ -117,13 +117,14 @@ public class DeviceBizImpl implements DeviceBiz {
         }
         LambdaUpdateWrapper<UserDeviceBindDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.in(UserDeviceBindDO::getId, list.stream().map(UserDeviceBindDO::getId).toList());
-        lambdaUpdateWrapper.set(UserDeviceBindDO::getBindStatus, 0);
+        lambdaUpdateWrapper.set(UserDeviceBindDO::getIsDeleted, 1);
         userDeviceBindService.update(lambdaUpdateWrapper);
 
         deviceInfoService.update(new LambdaUpdateWrapper<DeviceInfoDO>()
                 .eq(DeviceInfoDO::getDeviceId, req.getDeviceId())
                 .set(DeviceInfoDO::getBindStatus, 0)
         );
+        stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
         return Boolean.TRUE;
     }
 
