@@ -29,6 +29,8 @@ mybatis-plus:
       logic-delete-field: isDeleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+  configuration:
+    log-impl: com.landoubao.api.config.CustomSqlLogger
 springdoc:
   override-with-generic-response: false
   api-docs:
