@@ -29,6 +29,8 @@ mybatis-plus:
       logic-delete-field: isDeleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 直接输出到控制台
 springdoc:
   override-with-generic-response: false
   api-docs:
@@ -47,4 +49,5 @@ logging:
     com.github.xiaoymin.knife4j: DEBUG
     org.springdoc: DEBUG
     org.springframework.web.servlet.resource: TRACE
+    com.baomidou.mybatisplus: debug
 
