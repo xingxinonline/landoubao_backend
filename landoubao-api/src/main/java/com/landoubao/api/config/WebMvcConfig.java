@@ -62,7 +62,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/doc.html",             // Knife4j 文档页面
                         "/swagger-ui/**",       // Swagger UI 页面
                         "/v3/api-docs/**",      // Springdoc OpenAPI 数据接口
-                        "/webjars/**"           // Swagger UI 静态资源
+                        "/webjars/**",           // Swagger UI 静态资源
+                        "openApi"
                 );
     }
 

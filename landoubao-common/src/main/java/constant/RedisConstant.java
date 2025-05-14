@@ -25,4 +25,14 @@ public interface RedisConstant {
      * 设备信息key
      */
     String DEVICE_INFO_KEY = "device_info:";
+
+    /**
+     * 用户隐私信息key
+     */
+    String USER_PRIVACY_KEY = "user_privacy:";
+
+    /**
+     * 用户协议key
+     */
+    String USER_PROTOCOL_KEY = "user_protocol:";
 }
