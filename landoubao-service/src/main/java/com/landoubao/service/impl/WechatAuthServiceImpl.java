@@ -58,11 +58,22 @@ public class WechatAuthServiceImpl implements WechatAuthService {
             token = JwtUtil.generateToken(user.getId());
             redisService.saveUserToken(user.getId(), token);
         }else {
-            if (!Objects.equals(userInfoJson.getString("nickname"), user.getNickname()) || !Objects.equals(userInfoJson.getString("avatarUrl"), user.getAvatarUrl())){
-                user.setNickname(userInfoJson.getString("nickname"));
-                user.setAvatarUrl(userInfoJson.getString("avatarUrl"));
+            String nickname = userInfoJson.getString("nickname");
+            String avatarUrl = userInfoJson.getString("avatarUrl");
+            boolean isUpdate = false;
+            if (!Objects.equals(nickname, user.getNickname()) && StringUtils.isNotEmpty(nickname)){
+                user.setNickname(nickname);
+                isUpdate = true;
+            }
+            if (!Objects.equals(avatarUrl, user.getAvatarUrl()) && StringUtils.isNotEmpty(avatarUrl)){
+                user.setAvatarUrl(avatarUrl);
+                isUpdate = true;
+            }
+            if (isUpdate){
                 userInfoService.updateById(user);
             }
+            userInfoService.updateById(user);
+
             String userToken = redisService.getUserToken(user.getId());
             if (StringUtils.isNotEmpty(userToken)) {
                 token = userToken;
