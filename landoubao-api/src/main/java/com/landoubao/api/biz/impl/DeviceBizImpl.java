@@ -118,6 +118,7 @@ public class DeviceBizImpl implements DeviceBiz {
         LambdaUpdateWrapper<UserDeviceBindDO> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.in(UserDeviceBindDO::getId, list.stream().map(UserDeviceBindDO::getId).toList());
         lambdaUpdateWrapper.set(UserDeviceBindDO::getIsDeleted, 1);
+        lambdaUpdateWrapper.set(UserDeviceBindDO::getUnbindTime, new Date());
         userDeviceBindService.update(lambdaUpdateWrapper);
 
         deviceInfoService.update(new LambdaUpdateWrapper<DeviceInfoDO>()
