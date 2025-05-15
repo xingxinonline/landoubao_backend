@@ -21,6 +21,9 @@ public class DeviceInfoDTO {
     @Schema(description =  "设备唯一ID", example = "DEV12345")
     private String deviceId;
 
+    @Schema(description =  "设备类型：1-蓝豆包", example = "1")
+    private Integer deviceType;
+
     @Schema(description =  "设备名称", example = "智能设备001")
     private String deviceName;
 
