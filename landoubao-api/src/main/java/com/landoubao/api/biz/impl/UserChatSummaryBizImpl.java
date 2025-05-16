@@ -32,6 +32,6 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
         if (userChatDailySummaryDO != null) {
             return BeanUtil.copyProperties(userChatDailySummaryDO, UserChatDailySummaryDTO.class);
         }
-        return new UserChatDailySummaryDTO();
+        return null;
     }
 }
