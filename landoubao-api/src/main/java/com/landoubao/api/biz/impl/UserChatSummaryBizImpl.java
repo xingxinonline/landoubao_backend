@@ -3,6 +3,7 @@ package com.landoubao.api.biz.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.landoubao.api.biz.UserChatSummaryBiz;
+import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.UserChatDailySummaryDTO;
 import com.landoubao.common.util.UserContextHolder;
@@ -22,9 +23,10 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
     }
 
     @Override
-    public UserChatDailySummaryDTO getLastOne() {
+    public UserChatDailySummaryDTO getLastOne(DeviceIdReq req) {
         LambdaQueryWrapper<UserChatDailySummaryDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.eq(UserChatDailySummaryDO::getUserId, UserContextHolder.getUserId());
+        lambdaQueryWrapper.eq(UserChatDailySummaryDO::getDeviceId, req.getDeviceId());
         lambdaQueryWrapper.orderByDesc(UserChatDailySummaryDO::getId);
         UserChatDailySummaryDO userChatDailySummaryDO = userChatDailySummaryService.getOne(lambdaQueryWrapper);
         if (userChatDailySummaryDO != null) {

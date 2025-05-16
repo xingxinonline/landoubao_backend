@@ -1,6 +1,7 @@
 package com.landoubao.api.controller;
 
 import com.landoubao.api.biz.UserChatSummaryBiz;
+import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.Result;
 import com.landoubao.api.dto.result.UserChatDailySummaryDTO;
@@ -29,7 +30,7 @@ public class UserChatSummaryController {
 
     @PostMapping("/getLastOne")
     @Operation(summary = "小程序-获取最新成长报告")
-    public Result<UserChatDailySummaryDTO> getLastOne(){
-        return Result.success(userChatSummaryBiz.getLastOne());
+    public Result<UserChatDailySummaryDTO> getLastOne(@RequestBody DeviceIdReq req){
+        return Result.success(userChatSummaryBiz.getLastOne(req));
     }
 }
