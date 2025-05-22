@@ -12,4 +12,7 @@ public class DeviceIdStatusUpdateReq {
 
     @Schema(description =  "设备在线状态：0-离线，1-在线", allowableValues = "0,1", example = "1")
     private Integer onlineStatus;
+
+    @Schema(description =  "设备电量百分比", allowableValues = "0-100", example = "80")
+    private Integer voltagePercentage;
 }

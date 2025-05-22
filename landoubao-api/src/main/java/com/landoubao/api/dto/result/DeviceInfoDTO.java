@@ -55,4 +55,7 @@ public class DeviceInfoDTO {
 
     @Schema(description =  "设备在线状态：0-未绑定，1-已绑定", allowableValues = "0,1", example = "1")
     private Integer bindStatus;
+
+    @Schema(description =  "设备电量百分比", allowableValues = "0-100", example = "80")
+    private Integer voltagePercentage;
 }

@@ -71,6 +71,11 @@ public class DeviceInfoDO {
      * 设备在线状态：0-未绑定，1-已绑定
      */
     private Integer bindStatus;
+
+    /**
+     * 设备电量百分比
+     */
+    private Integer voltagePercentage;
     
     /**
      * 创建时间
