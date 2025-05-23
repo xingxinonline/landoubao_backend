@@ -172,10 +172,10 @@ public class AuthInterceptor implements HandlerInterceptor {
     private void logRequest(ContentCachingRequestWrapper request, String uri, String token) {
         StringBuilder reqLog = new StringBuilder();
         reqLog.append("\n------------------- Request Start -------------------\n");
-        reqLog.append("URI         : ").append(uri).append("\n");
-        reqLog.append("Method      : ").append(request.getMethod()).append("\n");
-        reqLog.append("Token       : ").append(token).append("\n");
-        reqLog.append("Remote Addr : ").append(request.getRemoteAddr()).append("\n");
+        reqLog.append("URI         : ").append(uri).append("，");
+        reqLog.append("Method      : ").append(request.getMethod()).append("，");
+        reqLog.append("Token       : ").append(token).append("，");
+        reqLog.append("Remote Addr : ").append(request.getRemoteAddr()).append("，");
 
         // 记录 Query 参数
         Map<String, String[]> paramMap = request.getParameterMap();
@@ -224,9 +224,10 @@ public class AuthInterceptor implements HandlerInterceptor {
         respLog.append("Status Code : ").append(response.getStatus()).append("\n");
 
         byte[] content = response.getContentAsByteArray();
-        if (content.length > 0) {
+        if (content.length == 0) {
+            logger.warn("Response body is empty for URI: {}", uri);
+        } else {
             try {
-                // 尝试使用响应中指定的编码，如果未指定，则用 UTF-8
                 String characterEncoding = response.getCharacterEncoding();
                 respLog.append("Response Body: ").append(new String(content, characterEncoding != null ? characterEncoding : StandardCharsets.UTF_8.name())).append("\n");
             } catch (UnsupportedEncodingException e) {
@@ -237,8 +238,6 @@ public class AuthInterceptor implements HandlerInterceptor {
 
         if (ex != null) {
             respLog.append("Exception   : ").append(ex.getClass().getName()).append(": ").append(ex.getMessage()).append("\n");
-            // 可以选择记录完整的堆栈信息
-            // logger.error("Exception during request processing for URI: " + uri, ex);
         }
         respLog.append("------------------- Response End ---------------------\n");
         logger.info(respLog.toString());
