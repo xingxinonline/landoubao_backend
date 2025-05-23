@@ -137,7 +137,7 @@ public class DeviceBizImpl implements DeviceBiz {
             return deviceInfoDTOS;
         }
         Map<String, UserDeviceBindDO> userDeviceBindDOMap = userDeviceBindDOS.stream().collect(Collectors.toMap(UserDeviceBindDO::getDeviceId, Function.identity(), (k1, k2) -> k1));
-        List<String> deviceIds = userDeviceBindDOS.stream().map(UserDeviceBindDO::getDeviceId).collect(Collectors.toList());
+        List<String> deviceIds = userDeviceBindDOS.stream().map(UserDeviceBindDO::getDeviceId).distinct().collect(Collectors.toList());
         List<DeviceInfoDO> deviceInfoDOS = deviceInfoService.listByDeviceIds(deviceIds);
         if (CollectionUtil.isEmpty(deviceInfoDOS)) {
             return deviceInfoDTOS;
