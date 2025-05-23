@@ -23,6 +23,8 @@ public class DeviceInfoDO {
      */
     @TableId(type = IdType.AUTO)
     private Long id;
+
+    private Long userId;
     
     /**
      * 设备唯一ID

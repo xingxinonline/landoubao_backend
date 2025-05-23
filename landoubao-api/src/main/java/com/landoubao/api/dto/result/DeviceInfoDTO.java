@@ -18,6 +18,9 @@ public class DeviceInfoDTO {
     @Schema(description =  "主键ID", example = "1")
     private Long id;
 
+    @Schema(description =  "绑定的用户ID", example = "1")
+    private Long userId;
+
     @Schema(description =  "设备唯一ID", example = "DEV12345")
     private String deviceId;
 

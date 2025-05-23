@@ -98,6 +98,7 @@ public class DeviceBizImpl implements DeviceBiz {
         userDeviceBindDO.setBindCode(req.getCode());
         userDeviceBindService.save(userDeviceBindDO);
         DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
+        updateDeviceInfoDO.setUserId(userId);
         updateDeviceInfoDO.setBindStatus(1);
         updateDeviceInfoDO.setActiveTime(new Date());
         updateDeviceInfoDO.setId(deviceInfoDO.getId());
@@ -267,6 +268,7 @@ public class DeviceBizImpl implements DeviceBiz {
         userDeviceBindService.save(userDeviceBindDO);
         DeviceInfoDO updateDeviceInfoDO = new DeviceInfoDO();
         updateDeviceInfoDO.setBindStatus(1);
+        updateDeviceInfoDO.setUserId(userId);
         updateDeviceInfoDO.setActiveTime(new Date());
         updateDeviceInfoDO.setId(deviceInfoDO.getId());
         updateDeviceInfoDO.setOnlineStatus(0);
