@@ -251,6 +251,7 @@ public class DeviceBizImpl implements DeviceBiz {
             deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
             deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
             deviceInfoDO.setBindStatus(0);
+            deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
             deviceInfoService.save(deviceInfoDO);
         }
         // 设备是否已经绑定
