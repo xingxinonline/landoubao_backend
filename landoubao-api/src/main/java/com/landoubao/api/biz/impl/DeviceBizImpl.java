@@ -241,10 +241,10 @@ public class DeviceBizImpl implements DeviceBiz {
         lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
         lambdaQueryWrapper.last("limit 1");
         DeviceInfoDO deviceInfoDO = deviceInfoService.getOne(lambdaQueryWrapper);
+        DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(1);
 
         // 保存设备 默认都是蓝豆包设备
         if (deviceInfoDO == null) {
-            DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(1);
             deviceInfoDO = new DeviceInfoDO();
             deviceInfoDO.setDeviceId(req.getDeviceId());
             deviceInfoDO.setDeviceType(1);
@@ -261,7 +261,7 @@ public class DeviceBizImpl implements DeviceBiz {
         Long userId = UserContextHolder.getUserId();
         // 绑定设备
         UserDeviceBindDO userDeviceBindDO = new UserDeviceBindDO();
-        userDeviceBindDO.setDeviceName(deviceInfoDO.getDeviceName());
+        userDeviceBindDO.setDeviceName(byDeviceType.getDeviceName());
         userDeviceBindDO.setUserId(userId);
         userDeviceBindDO.setDeviceId(req.getDeviceId());
         userDeviceBindDO.setBindStatus(1);
