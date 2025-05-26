@@ -18,12 +18,12 @@ public class UserChatDailySummaryDTO {
     @Schema(description =  "设备唯一ID", required = true, example = "DEV-001")
     private String deviceId;
 
-    @Schema(description =  "汇总区间开始日期", required = true, example = "2025-05-05")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @Schema(description =  "汇总区间开始日期", required = true, example = "2025.05.05")
+    @JsonFormat(pattern = "yyyy.MM.dd")
     private Date startDate;
 
-    @Schema(description =  "汇总区间结束日期", required = true, example = "2025-05-09")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @Schema(description =  "汇总区间结束日期", required = true, example = "2025.05.09")
+    @JsonFormat(pattern = "yyyy.MM.dd")
     private Date endDate;
 
     @Schema(description =  "总消息条数", example = "50")

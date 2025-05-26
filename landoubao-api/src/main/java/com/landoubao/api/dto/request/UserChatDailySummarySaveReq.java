@@ -3,6 +3,7 @@ package com.landoubao.api.dto.request;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -21,11 +22,13 @@ public class UserChatDailySummarySaveReq {
     @Schema(description =  "汇总区间开始日期", required = true, example = "2025-05-05")
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @NotNull(message = "开始日期不能为空")
     private Date startDate;
 
     @Schema(description =  "汇总区间结束日期", required = true, example = "2025-05-09")
     @JsonFormat(pattern = "yyyy-MM-dd")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @NotNull(message = "结束日期不能为空")
     private Date endDate;
 
     @Schema(description =  "总消息条数", example = "50")
@@ -41,5 +44,6 @@ public class UserChatDailySummarySaveReq {
     private Integer totalTokens;
 
     @Schema(description =  "每日总结内容", required = true, example = "今日主要讨论了AI技术的应用...")
+    @NotEmpty(message = "每日总结内容不能为空")
     private String summaryContent;
 }
