@@ -35,4 +35,9 @@ public interface RedisConstant {
      * 用户协议key
      */
     String USER_PROTOCOL_KEY = "doc:user_protocol";
+
+    /**
+     * 用户协议key
+     */
+    String USAGE_INSTRUCTIONS_KEY = "doc:usage_instructions";
 }

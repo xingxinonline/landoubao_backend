@@ -23,6 +23,7 @@ public class OpenApiController {
         UserProtocolResp userProtocolResp = new UserProtocolResp();
         userProtocolResp.setPrivacy(stringRedisTemplate.opsForValue().get(RedisConstant.USER_PRIVACY_KEY));
         userProtocolResp.setUserProtocol(stringRedisTemplate.opsForValue().get(RedisConstant.USER_PROTOCOL_KEY));
+        userProtocolResp.setUsageInstructions(stringRedisTemplate.opsForValue().get(RedisConstant.USAGE_INSTRUCTIONS_KEY));
         return Result.success(userProtocolResp);
     }
 }
