@@ -35,6 +35,7 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
         }
         userChatDailySummaryDO.setUserId(byDeviceId.getUserId());
         userChatDailySummaryDO.setTitle(DEFAULT_TITLE);
+        userChatDailySummaryDO.setSummaryContent(toUniTextFormat(req.getSummaryContent()));
         return userChatDailySummaryService.save(userChatDailySummaryDO);
     }
 
@@ -50,5 +51,18 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
             return BeanUtil.copyProperties(userChatDailySummaryDO, UserChatDailySummaryDTO.class);
         }
         return null;
+    }
+
+    public static String toUniTextFormat(String input) {
+        if (input == null) {
+            return null;
+        }
+        return input
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace(" ", "&nbsp;")
+                .replace("\t", "&nbsp;&nbsp;&nbsp;&nbsp;")
+                .replace("\n", "<br/>");
     }
 }
