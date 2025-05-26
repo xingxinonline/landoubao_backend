@@ -40,6 +40,7 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
         lambdaQueryWrapper.eq(UserChatDailySummaryDO::getUserId, UserContextHolder.getUserId());
         lambdaQueryWrapper.eq(UserChatDailySummaryDO::getDeviceId, req.getDeviceId());
         lambdaQueryWrapper.orderByDesc(UserChatDailySummaryDO::getId);
+        lambdaQueryWrapper.last("limit 1");
         UserChatDailySummaryDO userChatDailySummaryDO = userChatDailySummaryService.getOne(lambdaQueryWrapper);
         if (userChatDailySummaryDO != null) {
             return BeanUtil.copyProperties(userChatDailySummaryDO, UserChatDailySummaryDTO.class);
