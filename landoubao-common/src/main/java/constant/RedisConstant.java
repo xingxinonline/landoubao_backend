@@ -29,10 +29,10 @@ public interface RedisConstant {
     /**
      * 用户隐私信息key
      */
-    String USER_PRIVACY_KEY = "user_privacy:";
+    String USER_PRIVACY_KEY = "doc:user_privacy";
 
     /**
      * 用户协议key
      */
-    String USER_PROTOCOL_KEY = "user_protocol:";
+    String USER_PROTOCOL_KEY = "doc:user_protocol";
 }

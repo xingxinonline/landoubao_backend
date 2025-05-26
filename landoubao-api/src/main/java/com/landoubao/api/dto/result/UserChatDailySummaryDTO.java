@@ -39,7 +39,7 @@ public class UserChatDailySummaryDTO {
     private Integer totalTokens;
 
     @Schema(description =  "标题", example = "标题")
-    private Integer title;
+    private String title;
 
     @Schema(description =  "每日总结内容", required = true, example = "今日主要讨论了AI技术的应用...")
     private String summaryContent;

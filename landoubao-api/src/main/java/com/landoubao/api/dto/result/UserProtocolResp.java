@@ -10,4 +10,6 @@ public class UserProtocolResp {
     private String userProtocol;
     @Schema(description = "隐私协议")
     private String privacy;
+    @Schema(description = "使用说明")
+    private String usageInstructions;
 }
