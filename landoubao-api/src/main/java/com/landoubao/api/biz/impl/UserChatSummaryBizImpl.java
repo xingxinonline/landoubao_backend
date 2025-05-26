@@ -6,8 +6,12 @@ import com.landoubao.api.biz.UserChatSummaryBiz;
 import com.landoubao.api.dto.request.DeviceIdReq;
 import com.landoubao.api.dto.request.UserChatDailySummarySaveReq;
 import com.landoubao.api.dto.result.UserChatDailySummaryDTO;
+import com.landoubao.common.enums.ResponseCodeEnum;
+import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.UserContextHolder;
+import com.landoubao.dao.dataobject.DeviceInfoDO;
 import com.landoubao.dao.dataobject.UserChatDailySummaryDO;
+import com.landoubao.dao.service.DeviceInfoService;
 import com.landoubao.dao.service.UserChatDailySummaryService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
@@ -16,9 +20,17 @@ import org.springframework.stereotype.Service;
 public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
     @Resource
     private UserChatDailySummaryService userChatDailySummaryService;
+
+    @Resource
+    private DeviceInfoService deviceInfoService;
     @Override
     public boolean save(UserChatDailySummarySaveReq req) {
         UserChatDailySummaryDO userChatDailySummaryDO = BeanUtil.copyProperties(req, UserChatDailySummaryDO.class);
+        DeviceInfoDO byDeviceId = deviceInfoService.getByDeviceId(req.getDeviceId());
+        if (byDeviceId == null) {
+            throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
+        }
+        userChatDailySummaryDO.setUserId(byDeviceId.getUserId());
         return userChatDailySummaryService.save(userChatDailySummaryDO);
     }
 
