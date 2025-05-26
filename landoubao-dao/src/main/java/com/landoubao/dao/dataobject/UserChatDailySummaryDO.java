@@ -55,7 +55,10 @@ public class UserChatDailySummaryDO {
      * 总token数（用于统计消耗）
      */
     private Integer totalTokens;
-
+    /**
+     * 每日总结标题
+     */
+    private String title;
     /**
      * 每日总结内容
      */

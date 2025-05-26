@@ -23,6 +23,9 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
 
     @Resource
     private DeviceInfoService deviceInfoService;
+
+    private final String DEFAULT_TITLE = "叮咚~这里有一封来自宝宝的信件，快来听听TA想 和爸爸妈妈说什么吧~";
+
     @Override
     public boolean save(UserChatDailySummarySaveReq req) {
         UserChatDailySummaryDO userChatDailySummaryDO = BeanUtil.copyProperties(req, UserChatDailySummaryDO.class);
@@ -31,6 +34,7 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
             throw new BaseCoreException(ResponseCodeEnum.DEVICE_IS_NOT_EXIST);
         }
         userChatDailySummaryDO.setUserId(byDeviceId.getUserId());
+        userChatDailySummaryDO.setTitle(DEFAULT_TITLE);
         return userChatDailySummaryService.save(userChatDailySummaryDO);
     }
 
