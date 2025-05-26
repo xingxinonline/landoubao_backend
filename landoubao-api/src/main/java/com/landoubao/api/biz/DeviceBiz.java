@@ -66,4 +66,10 @@ public interface DeviceBiz {
      * @param req
      */
     Boolean bindByDeviceId(DeviceBindReq req);
+
+    /**
+     * 小程序保存设备
+     * @param req
+     */
+    void saveBaseInfo(DeviceBindReq req);
 }

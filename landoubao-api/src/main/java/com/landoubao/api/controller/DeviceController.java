@@ -62,6 +62,13 @@ public class DeviceController {
         return Result.success();
     }
 
+    @PostMapping("/saveBaseInfo")
+    @Operation(summary = "小程序-保存设备")
+    public Result<Void> saveBaseInfo(@Validated @RequestBody DeviceBindReq req) {
+        deviceBiz.saveBaseInfo(req);
+        return Result.success();
+    }
+
     @PostMapping("/unbind")
     @Operation(summary = "解绑设备")
     public Result<Boolean> unbind(@Validated @RequestBody DeviceIdReq req) {

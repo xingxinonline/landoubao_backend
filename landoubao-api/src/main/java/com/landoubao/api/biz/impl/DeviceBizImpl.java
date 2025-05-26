@@ -277,4 +277,25 @@ public class DeviceBizImpl implements DeviceBiz {
         stringRedisTemplate.delete(RedisConstant.DEVICE_INFO_KEY + req.getDeviceId());
         return Boolean.TRUE;
     }
+
+    @Override
+    public void saveBaseInfo(DeviceBindReq req) {
+        // 设备是否存在
+        LambdaQueryWrapper<DeviceInfoDO> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(DeviceInfoDO::getDeviceId, req.getDeviceId());
+        lambdaQueryWrapper.last("limit 1");
+        DeviceInfoDO deviceInfoDO = deviceInfoService.getOne(lambdaQueryWrapper);
+        DeviceCategoryDO byDeviceType = deviceCategoryService.getByDeviceType(1);
+        // 保存设备 默认都是蓝豆包设备
+        if (deviceInfoDO == null) {
+            deviceInfoDO = new DeviceInfoDO();
+            deviceInfoDO.setDeviceId(req.getDeviceId());
+            deviceInfoDO.setDeviceType(1);
+            deviceInfoDO.setAvatarUrl(byDeviceType.getAvatarUrl());
+            deviceInfoDO.setDetailImage(byDeviceType.getDetailImage());
+            deviceInfoDO.setBindStatus(0);
+            deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
+            deviceInfoService.save(deviceInfoDO);
+        }
+    }
 }
