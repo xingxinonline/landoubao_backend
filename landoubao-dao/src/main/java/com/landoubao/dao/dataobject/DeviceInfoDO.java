@@ -102,6 +102,7 @@ public class DeviceInfoDO {
     /**
      * 逻辑删除
      */
-    @TableLogic
+    @Schema(description =  "逻辑删除", hidden = true)
+    @TableLogic(value = "0", delval = "1")
     private Integer isDeleted;
 }

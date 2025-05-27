@@ -1,6 +1,7 @@
 package com.landoubao.dao.dataobject;
 
 import com.baomidou.mybatisplus.annotation.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -24,6 +25,7 @@ public class FeedbackDO {
 
     private String updateBy;
 
-    @TableLogic(value = "0", delval = "1")        // 逻辑删除（0未删除，1已删除）
+    @Schema(description =  "逻辑删除", hidden = true)
+    @TableLogic(value = "0", delval = "1")
     private Integer isDeleted;
 }

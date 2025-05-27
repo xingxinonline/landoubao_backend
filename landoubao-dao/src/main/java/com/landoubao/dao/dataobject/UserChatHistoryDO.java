@@ -53,10 +53,6 @@ public class UserChatHistoryDO {
     @Schema(description =  "更新人", hidden = true)
     private String updateBy;
 
-    @Schema(description =  "逻辑删除", hidden = true)
-    @TableLogic(value = "0", delval = "1")
-    private Integer isDeleted;
-
     @TableField(fill = FieldFill.INSERT)
     @Schema(hidden = true)
     private Date createTime;
@@ -64,4 +60,8 @@ public class UserChatHistoryDO {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     @Schema(hidden = true)
     private Date updateTime;
+
+    @Schema(description =  "逻辑删除", hidden = true)
+    @TableLogic(value = "0", delval = "1")
+    private Integer isDeleted;
 }

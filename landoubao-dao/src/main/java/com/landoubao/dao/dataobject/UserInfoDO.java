@@ -2,10 +2,7 @@
 
 package com.landoubao.dao.dataobject;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -49,6 +46,7 @@ public class UserInfoDO {
     @TableField("update_by")
     private String updateBy;
 
-    @TableField("is_deleted")
+    @Schema(description =  "逻辑删除", hidden = true)
+    @TableLogic(value = "0", delval = "1")
     private Integer isDeleted;
 }
