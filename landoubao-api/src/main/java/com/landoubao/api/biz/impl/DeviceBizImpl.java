@@ -5,10 +5,13 @@ import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.landoubao.api.biz.DeviceBiz;
 import com.landoubao.api.dto.request.*;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
+import com.landoubao.api.dto.result.PageInfo;
+import com.landoubao.api.handler.PageUtil;
 import com.landoubao.common.enums.ResponseCodeEnum;
 import com.landoubao.common.exception.BaseCoreException;
 import com.landoubao.common.util.UserContextHolder;
@@ -297,5 +300,27 @@ public class DeviceBizImpl implements DeviceBiz {
             deviceInfoDO.setDeviceName(byDeviceType.getDeviceName());
             deviceInfoService.save(deviceInfoDO);
         }
+    }
+
+    @Override
+    public PageInfo<DeviceInfoDTO> page(DevicePageReq req) {
+        // 验证分页参数
+        if (req == null) {
+            req = new DevicePageReq();
+        }
+        int pageIndex = req.getPageIndex() <= 0 ? 1 : req.getPageIndex();
+        int pageSize = req.getPageSize() <= 0 ? 10 : req.getPageSize();
+
+        LambdaQueryWrapper<DeviceInfoDO> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(null != req.getUserId(), DeviceInfoDO::getUserId, req.getUserId());
+        queryWrapper.eq(null != req.getBindStatus(), DeviceInfoDO::getBindStatus, req.getBindStatus());
+        queryWrapper.eq(null != req.getOnlineStatus(), DeviceInfoDO::getOnlineStatus, req.getOnlineStatus());
+        queryWrapper.eq(null != req.getDeviceType(), DeviceInfoDO::getDeviceType, req.getDeviceType());
+        queryWrapper.eq(StringUtils.isNotEmpty(req.getDeviceId()), DeviceInfoDO::getDeviceId, req.getDeviceId());
+        queryWrapper.eq(DeviceInfoDO::getIsDeleted, 0); // 确保逻辑删除条件
+        queryWrapper.orderByDesc(DeviceInfoDO::getId);
+
+        Page<DeviceInfoDO> page = deviceInfoService.page(new Page<>(pageIndex, pageSize), queryWrapper);
+        return PageUtil.toPageInfo(page, DeviceInfoDTO.class);
     }
 }

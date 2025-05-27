@@ -3,6 +3,7 @@ package com.landoubao.api.biz;
 import com.landoubao.api.dto.request.*;
 import com.landoubao.api.dto.result.DeviceCodeResp;
 import com.landoubao.api.dto.result.DeviceInfoDTO;
+import com.landoubao.api.dto.result.PageInfo;
 
 import java.util.List;
 
@@ -72,4 +73,10 @@ public interface DeviceBiz {
      * @param req
      */
     void saveBaseInfo(DeviceBindReq req);
+
+    /**
+     * 分页查询设备列表
+     * @return
+     */
+    PageInfo<DeviceInfoDTO> page(DevicePageReq req);
 }

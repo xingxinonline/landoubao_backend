@@ -41,7 +41,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/device/**",
             "/chatHistory/**",
             "/chat/**",
-            "/user/**"
+            "/user/**",
+            "/adminWeb/**"
     };
 
     @Resource
