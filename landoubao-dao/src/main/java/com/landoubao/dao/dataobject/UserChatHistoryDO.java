@@ -53,11 +53,9 @@ public class UserChatHistoryDO {
     @Schema(description =  "更新人", hidden = true)
     private String updateBy;
 
-    @TableField(fill = FieldFill.INSERT)
     @Schema(hidden = true)
     private Date createTime;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)
     @Schema(hidden = true)
     private Date updateTime;
 

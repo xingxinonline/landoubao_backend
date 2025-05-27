@@ -35,11 +35,9 @@ public class DeviceCategoryDO {
     @Schema(description = "设备描述", example = "集成AI语音交互功能的智能设备")
     private String description;
 
-    @TableField(fill = FieldFill.INSERT)
     @Schema(hidden = true)
     private Date createTime;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)
     @Schema(hidden = true)
     private Date updateTime;
     /**

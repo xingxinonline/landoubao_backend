@@ -51,11 +51,9 @@ public class UserChatDailySummaryDO {
     @Schema(description =  "每日总结内容", required = true, example = "今日主要讨论了AI技术的应用...")
     private String summaryContent;
 
-    @TableField(fill = FieldFill.INSERT)
     @Schema(hidden = true)
     private Date createTime;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)
     @Schema(hidden = true)
     private Date updateTime;
 
