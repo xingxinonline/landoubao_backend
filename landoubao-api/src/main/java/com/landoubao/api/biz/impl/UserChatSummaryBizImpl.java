@@ -63,6 +63,7 @@ public class UserChatSummaryBizImpl implements UserChatSummaryBiz {
                 .replace(">", "&gt;")
                 .replace(" ", "&nbsp;")
                 .replace("\t", "&nbsp;&nbsp;&nbsp;&nbsp;")
-                .replace("\n", "<br/>");
+                .replace("\n", "<br/>")
+                .replace("\u3000", "&emsp;");
     }
 }
