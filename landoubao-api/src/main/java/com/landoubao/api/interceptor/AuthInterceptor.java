@@ -57,7 +57,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         logRequest(requestWrapper, uri, token);
 
         // 放行登录请求和 Swagger 文档
-        if (uri.contains("wechatLogin") || uri.contains("doc.html") || uri.startsWith("/swagger-ui") || uri.startsWith("/v3/api-docs")) {
+        if (uri.contains("openApi") || uri.contains("wechatLogin") || uri.contains("doc.html") || uri.startsWith("/swagger-ui") || uri.startsWith("/v3/api-docs")) {
             // 对于这些直接放行的请求，仍然需要确保响应能被正确写回
             // 但我们不需要在 afterCompletion 中特意为它们记录响应体
             // Spring MVC 会处理 ContentCachingResponseWrapper 的内容写回
